@@ -5,7 +5,7 @@ import { useParams, useRouter } from 'next/navigation';
 import { tripService, type TripWithRelations } from '@/features/trips/services/trip.service';
 import { PageHeader, StatusBadge, MetricCard } from '@/components/shared';
 import { Button } from '@/components/ui/button';
-import { ArrowLeft, AlertCircle, MapPin, Navigation } from 'lucide-react';
+import { ArrowLeft, MapPin, Navigation, Truck, User, Calendar, DollarSign, FileText, Banknote, Map, Weight, Fuel } from 'lucide-react';
 import { Loader2 } from 'lucide-react';
 import { usePermissions } from '@/features/authentication/hooks/use-permissions';
 import { formatCurrency } from '@/lib/utils';
@@ -76,20 +76,24 @@ export default function TripDetailPage() {
 
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         <MetricCard
-          title="Revenue"
+          label="Revenue"
           value={formatCurrency(trip.revenue)}
+          icon={Banknote}
         />
         <MetricCard
-          title="Planned Distance"
+          label="Planned Distance"
           value={`\${trip.plannedDistance} km`}
+          icon={Map}
         />
         <MetricCard
-          title="Cargo Weight"
+          label="Cargo Weight"
           value={`\${trip.cargoWeight.toLocaleString()} kg`}
+          icon={Weight}
         />
         <MetricCard
-          title="Fuel Consumed"
+          label="Fuel Consumed"
           value={trip.fuelConsumed ? `\${trip.fuelConsumed} L` : '—'}
+          icon={Fuel}
         />
       </div>
 
