@@ -2,7 +2,7 @@
 
 import { useEffect, useState, useMemo } from 'react';
 import { apiService } from '@/services/api';
-import { useAuthStore } from '@/store/authStore';
+import { useAuthStore } from '@/store/auth.store';
 import type { MaintenanceLog, Vehicle } from '@/types';
 import { DataTable } from '@/components/maintenance/data-table';
 import { getColumns } from '@/components/maintenance/columns';

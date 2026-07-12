@@ -16,7 +16,7 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Loader2 } from 'lucide-react';
-import type { User } from '@/types/database.types';
+import type { User } from '@/types';
 
 export function LoginForm() {
   const router = useRouter();
@@ -39,12 +39,11 @@ export function LoginForm() {
     
     // Mock successful login response
     const mockUser: User = {
-      id: 1,
+      id: 'usr_demo',
+      name: data.email.split('@')[0],
       email: data.email,
-      role: 'Fleet Manager', // Default for demo, can be switched via RoleSwitcher
+      role: 'Fleet Manager',
       createdAt: new Date().toISOString(),
-      updatedAt: new Date().toISOString(),
-      deletedAt: null,
     };
     
     login(mockUser);

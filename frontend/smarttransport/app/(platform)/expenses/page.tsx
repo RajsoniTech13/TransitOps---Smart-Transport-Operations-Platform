@@ -2,7 +2,7 @@
 
 import { useEffect, useState, useMemo } from 'react';
 import { apiService } from '@/services/api';
-import { useAuthStore } from '@/store/authStore';
+import { useAuthStore } from '@/store/auth.store';
 import type { FuelLog, Expense, Vehicle } from '@/types';
 import { getFuelColumns } from '@/components/expenses/fuel-columns';
 import { getExpenseColumns } from '@/components/expenses/expense-columns';

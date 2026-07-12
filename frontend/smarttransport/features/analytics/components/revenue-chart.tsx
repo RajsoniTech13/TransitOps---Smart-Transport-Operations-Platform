@@ -21,41 +21,32 @@ export function RevenueChart({ data }: RevenueChartProps) {
           <ResponsiveContainer width="100%" height="100%">
             <BarChart data={data} margin={{ top: 10, right: 10, left: 20, bottom: 0 }}>
               <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="hsl(var(--muted-foreground)/0.2)" />
-              <XAxis 
-                dataKey="date" 
-                axisLine={false} 
-                tickLine={false} 
-                tick={{ fill: 'hsl(var(--muted-foreground))', fontSize: 12 }} 
-                dy={10} 
-              />
-              <YAxis 
-                axisLine={false} 
-                tickLine={false} 
+              <XAxis
+                dataKey="date"
+                axisLine={false}
+                tickLine={false}
                 tick={{ fill: 'hsl(var(--muted-foreground))', fontSize: 12 }}
-<<<<<<< HEAD
-                tickFormatter={(value) => `₹\${(value / 1000).toFixed(0)}k`} 
-=======
-                tickFormatter={(value) => `₹${(value / 1000).toFixed(0)}k`} 
->>>>>>> c303fd5eb412d499f8faa94ef6d62133191734de
+                dy={10}
+              />
+              <YAxis
+                axisLine={false}
+                tickLine={false}
+                tick={{ fill: 'hsl(var(--muted-foreground))', fontSize: 12 }}
+                tickFormatter={(value) => `₹${(value / 1000).toFixed(0)}k`}
                 dx={-10}
               />
-              <Tooltip 
+              <Tooltip
                 cursor={{ fill: 'hsl(var(--muted)/0.5)' }}
-                contentStyle={{ 
-                  backgroundColor: 'hsl(var(--background))', 
+                contentStyle={{
+                  backgroundColor: 'hsl(var(--background))',
                   border: '1px solid hsl(var(--border))',
-                  borderRadius: 'var(--radius)'
+                  borderRadius: 'var(--radius)',
                 }}
                 formatter={(value: any) => [formatCurrency(Number(value) || 0), undefined]}
               />
               <Legend wrapperStyle={{ paddingTop: '20px' }} />
-<<<<<<< HEAD
-              <Bar dataKey="revenue" name="Revenue" fill="hsl(var(--primary))" radius={[4, 4, 0, 0]} maxBarSize={50} />
-              <Bar dataKey="costs" name="Costs" fill="hsl(var(--destructive)/0.7)" radius={[4, 4, 0, 0]} maxBarSize={50} />
-=======
               <Bar dataKey="revenue" name="Revenue" fill="var(--primary)" radius={[4, 4, 0, 0]} maxBarSize={50} />
               <Bar dataKey="costs" name="Costs" fill="var(--destructive)" radius={[4, 4, 0, 0]} maxBarSize={50} />
->>>>>>> c303fd5eb412d499f8faa94ef6d62133191734de
             </BarChart>
           </ResponsiveContainer>
         </div>

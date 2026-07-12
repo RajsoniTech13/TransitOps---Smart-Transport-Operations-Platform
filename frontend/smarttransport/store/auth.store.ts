@@ -1,6 +1,6 @@
 import { create } from 'zustand';
 import { persist } from 'zustand/middleware';
-import type { User } from '@/types/database.types';
+import type { User } from '@/types';
 import type { UserRole } from '@/constants/enums';
 import { hasPermission, getAllowedActions, type Resource, type Action } from '@/constants/rbac';
 
@@ -8,43 +8,29 @@ interface AuthState {
   user: User | null;
   isAuthenticated: boolean;
   isLoading: boolean;
-  
-  // Actions
+
   login: (user: User) => void;
   logout: () => void;
-  
-  // Demo helper: allows fast switching between roles without full login
+  setLoading: (loading: boolean) => void;
   switchRole: (role: UserRole) => void;
-  
-  // Permission helpers
   can: (action: Action, resource: Resource) => boolean;
   getAllowed: (resource: Resource) => Action[];
 }
 
-// Initial mock user for the demo
-const MOCK_USER: User = {
-  id: 1,
-  email: 'raj@transitops.com',
-  role: 'Fleet Manager',
-  createdAt: new Date().toISOString(),
-  updatedAt: new Date().toISOString(),
-  deletedAt: null,
-};
-
 export const useAuthStore = create<AuthState>()(
   persist(
     (set, get) => ({
-      user: MOCK_USER,
-      isAuthenticated: true, // Start authenticated for demo purposes
+      user: null,
+      isAuthenticated: false,
       isLoading: false,
 
-      login: (user) => set({ user, isAuthenticated: true }),
-      
-      logout: () => set({ user: null, isAuthenticated: false }),
-      
-      switchRole: (role) => 
+      login: (user) => set({ user, isAuthenticated: true, isLoading: false }),
+      logout: () => set({ user: null, isAuthenticated: false, isLoading: false }),
+      setLoading: (isLoading) => set({ isLoading }),
+      switchRole: (role) =>
         set((state) => ({
           user: state.user ? { ...state.user, role } : null,
+          isAuthenticated: !!state.user,
         })),
 
       can: (action, resource) => {
@@ -52,7 +38,7 @@ export const useAuthStore = create<AuthState>()(
         if (!role) return false;
         return hasPermission(role, resource, action);
       },
-      
+
       getAllowed: (resource) => {
         const role = get().user?.role;
         if (!role) return [];
@@ -61,10 +47,9 @@ export const useAuthStore = create<AuthState>()(
     }),
     {
       name: 'transitops-auth',
-      // Only persist the user and auth state
-      partialize: (state) => ({ 
-        user: state.user, 
-        isAuthenticated: state.isAuthenticated 
+      partialize: (state) => ({
+        user: state.user,
+        isAuthenticated: state.isAuthenticated,
       }),
     }
   )

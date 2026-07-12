@@ -2,7 +2,7 @@
 
 import { useEffect, useState, useMemo } from 'react';
 import { apiService } from '@/services/api';
-import { useAuthStore } from '@/store/authStore';
+import { useAuthStore } from '@/store/auth.store';
 import type { Driver } from '@/types';
 import { DataTable } from '@/components/drivers/data-table';
 import { getColumns } from '@/components/drivers/columns';

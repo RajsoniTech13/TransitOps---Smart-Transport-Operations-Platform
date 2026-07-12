@@ -165,7 +165,16 @@ function AlertDialogCancel({
     <AlertDialogPrimitive.Close
       data-slot="alert-dialog-cancel"
       className={cn(className)}
-      render={<Button variant={variant} size={size} />}
+      render={
+        <button
+          type="button"
+          className={cn(
+            "inline-flex items-center justify-center rounded-md border px-3 py-2 text-sm transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/50",
+            variant === 'outline' ? 'border-border bg-background text-foreground hover:bg-muted' : '',
+            size === 'sm' ? 'h-8 px-2 text-xs' : 'h-10 px-3 text-sm'
+          )}
+        />
+      }
       {...props}
     />
   )

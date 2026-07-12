@@ -27,52 +27,39 @@ export function FleetUtilizationChart({ data }: FleetUtilizationChartProps) {
             >
               <defs>
                 <linearGradient id="colorTrips" x1="0" y1="0" x2="0" y2="1">
-<<<<<<< HEAD
-                  <stop offset="5%" stopColor="hsl(var(--primary))" stopOpacity={0.3} />
-                  <stop offset="95%" stopColor="hsl(var(--primary))" stopOpacity={0} />
-=======
                   <stop offset="5%" stopColor="var(--primary)" stopOpacity={0.3} />
                   <stop offset="95%" stopColor="var(--primary)" stopOpacity={0} />
->>>>>>> c303fd5eb412d499f8faa94ef6d62133191734de
                 </linearGradient>
               </defs>
-              <XAxis 
-                dataKey="name" 
+              <XAxis
+                dataKey="name"
                 stroke="hsl(var(--muted-foreground))"
                 fontSize={12}
                 tickLine={false}
                 axisLine={false}
               />
-              <YAxis 
+              <YAxis
                 stroke="hsl(var(--muted-foreground))"
                 fontSize={12}
                 tickLine={false}
                 axisLine={false}
-<<<<<<< HEAD
-                tickFormatter={(value) => `\${value}`}
-=======
                 tickFormatter={(value) => `${value}`}
->>>>>>> c303fd5eb412d499f8faa94ef6d62133191734de
               />
               <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="hsl(var(--border))" />
-              <Tooltip 
-                contentStyle={{ 
+              <Tooltip
+                contentStyle={{
                   backgroundColor: 'hsl(var(--background))',
                   borderColor: 'hsl(var(--border))',
-                  borderRadius: 'var(--radius)'
+                  borderRadius: 'var(--radius)',
                 }}
               />
-              <Area 
-                type="monotone" 
-                dataKey="trips" 
-<<<<<<< HEAD
-                stroke="hsl(var(--primary))" 
-=======
-                stroke="var(--primary)" 
->>>>>>> c303fd5eb412d499f8faa94ef6d62133191734de
+              <Area
+                type="monotone"
+                dataKey="trips"
+                stroke="var(--primary)"
                 strokeWidth={2}
-                fillOpacity={1} 
-                fill="url(#colorTrips)" 
+                fillOpacity={1}
+                fill="url(#colorTrips)"
               />
             </AreaChart>
           </ResponsiveContainer>

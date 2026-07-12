@@ -2,7 +2,6 @@
 
 import { PieChart, Pie, Cell, ResponsiveContainer, Tooltip, Legend } from 'recharts';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
-import { useTheme } from 'next-themes';
 
 interface VehicleStatusData {
   name: string;
@@ -14,21 +13,11 @@ interface VehicleStatusDonutProps {
 }
 
 export function VehicleStatusDonut({ data }: VehicleStatusDonutProps) {
-  const { theme } = useTheme();
-  
-  // Custom colors matching the semantic status colors
   const COLORS = {
-<<<<<<< HEAD
-    'Available': 'hsl(var(--success))',
-    'On Trip': 'hsl(var(--info))',
-    'In Shop': 'hsl(var(--warning))',
-    'Retired': 'hsl(var(--muted-foreground))',
-=======
-    'Available': '#10b981', // Emerald 500
-    'On Trip': '#0ea5e9',   // Sky 500
-    'In Shop': '#f59e0b',   // Amber 500
-    'Retired': '#64748b',   // Slate 500
->>>>>>> c303fd5eb412d499f8faa94ef6d62133191734de
+    Available: '#10b981',
+    'On Trip': '#0ea5e9',
+    'In Shop': '#f59e0b',
+    Retired: '#64748b',
   };
 
   return (
@@ -50,24 +39,19 @@ export function VehicleStatusDonut({ data }: VehicleStatusDonutProps) {
                 dataKey="value"
               >
                 {data.map((entry, index) => (
-                  <Cell 
-<<<<<<< HEAD
-                    key={`cell-\${index}`} 
-                    fill={COLORS[entry.name as keyof typeof COLORS] || 'hsl(var(--primary))'} 
-=======
-                    key={`cell-${index}`} 
-                    fill={COLORS[entry.name as keyof typeof COLORS] || '#10b981'} 
->>>>>>> c303fd5eb412d499f8faa94ef6d62133191734de
+                  <Cell
+                    key={`cell-${index}`}
+                    fill={COLORS[entry.name as keyof typeof COLORS] || '#10b981'}
                     stroke="var(--background)"
                     strokeWidth={2}
                   />
                 ))}
               </Pie>
-              <Tooltip 
-                contentStyle={{ 
+              <Tooltip
+                contentStyle={{
                   backgroundColor: 'hsl(var(--background))',
                   borderColor: 'hsl(var(--border))',
-                  borderRadius: 'var(--radius)'
+                  borderRadius: 'var(--radius)',
                 }}
                 itemStyle={{ color: 'hsl(var(--foreground))' }}
               />

@@ -2,7 +2,7 @@
 
 import { useEffect, useState, useMemo } from 'react';
 import { apiService } from '@/services/api';
-import { useAuthStore } from '@/store/authStore';
+import { useAuthStore } from '@/store/auth.store';
 import type { Document as DocType, Vehicle } from '@/types';
 import { getDocumentColumns } from '@/components/documents/columns';
 import { UploadDialog } from '@/components/documents/upload-dialog';
