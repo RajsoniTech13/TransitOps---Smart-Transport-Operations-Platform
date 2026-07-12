@@ -1,7 +1,7 @@
 import { z } from 'zod';
 
 export const documentSchema = z.object({
-  entityType: z.enum(['Vehicle', 'Driver'], { required_error: 'Entity type is required' }),
+  entityType: z.enum(['Vehicle', 'Driver'], { message: 'Entity type is required' }),
   entityId: z.coerce.number().min(1, 'Entity is required'),
   documentType: z.string().min(2, 'Document type is required'),
   title: z.string().min(2, 'Title is required'),

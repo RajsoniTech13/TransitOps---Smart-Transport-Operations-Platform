@@ -48,7 +48,7 @@ export function MaintenanceFormSheet({ isOpen, onOpenChange }: MaintenanceFormSh
     watch,
     formState: { errors },
   } = useForm<MaintenanceFormData>({
-    resolver: zodResolver(maintenanceSchema),
+    resolver: zodResolver(maintenanceSchema) as any,
     defaultValues: {
       description: '',
       cost: 0,
@@ -91,7 +91,9 @@ export function MaintenanceFormSheet({ isOpen, onOpenChange }: MaintenanceFormSh
                 <Label htmlFor="vehicleId">Vehicle</Label>
                 <Select 
                   value={vehicleIdValue ? vehicleIdValue.toString() : ''} 
-                  onValueChange={(val) => setValue('vehicleId', parseInt(val, 10), { shouldValidate: true })}
+                  onValueChange={(val) => {
+                    if (val) setValue('vehicleId', parseInt(val, 10), { shouldValidate: true });
+                  }}
                 >
                   <SelectTrigger className={errors.vehicleId ? 'border-destructive' : ''}>
                     <SelectValue placeholder="Select vehicle" />

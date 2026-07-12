@@ -39,7 +39,7 @@ export function TripCompleteDialog({ isOpen, onOpenChange, trip }: TripCompleteD
     reset,
     formState: { errors },
   } = useForm<TripCompleteData>({
-    resolver: zodResolver(tripCompleteSchema),
+    resolver: zodResolver(tripCompleteSchema) as any,
     defaultValues: {
       endOdometer: 0,
       fuelConsumed: 0,

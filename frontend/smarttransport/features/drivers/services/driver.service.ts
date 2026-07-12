@@ -3,10 +3,15 @@
 // ==============================================
 
 import { MOCK_DRIVERS } from '@/data/seed';
-import type { Driver, DriverStatus } from '@/types/database.types';
+import type { Driver } from '@/types/database.types';
+import type { DriverStatus } from '@/constants/enums';
 import type { DriverFormData } from '../schemas/driver.schemas';
 
-let drivers = [...MOCK_DRIVERS];
+let drivers: Driver[] = MOCK_DRIVERS.map(d => ({
+  ...d,
+  deletedAt: null,
+  status: d.status as DriverStatus,
+}));
 
 export const driverService = {
   async getAll(): Promise<Driver[]> {
@@ -31,6 +36,7 @@ export const driverService = {
       status: 'Available',
       createdAt: new Date().toISOString(),
       updatedAt: new Date().toISOString(),
+      deletedAt: null,
     };
     drivers.push(newDriver);
     return newDriver;

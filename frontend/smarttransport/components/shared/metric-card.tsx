@@ -47,12 +47,13 @@ export function MetricCard({
 
   return (
     <motion.div
-      variants={VARIANTS.slideUp}
+      variants={VARIANTS.staggerItem}
       initial="initial"
       animate="animate"
+      whileHover={{ y: -4, transition: { duration: 0.2, ease: 'easeOut' } }}
       transition={TRANSITIONS.default}
     >
-      <Card className={cn('relative overflow-hidden', className)}>
+      <Card className={cn('relative overflow-hidden transition-all duration-200 hover:shadow-lg hover:border-primary/50', className)}>
         <CardContent className="flex items-start justify-between">
           <div className="space-y-2">
             <p className="text-xs font-medium text-muted-foreground">{label}</p>

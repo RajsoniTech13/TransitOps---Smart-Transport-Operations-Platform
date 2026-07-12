@@ -1,6 +1,7 @@
 import { create } from 'zustand';
 import { driverService } from '@/features/drivers/services/driver.service';
-import type { Driver, DriverStatus } from '@/types/database.types';
+import type { Driver } from '@/types/database.types';
+import type { DriverStatus } from '@/constants/enums';
 import type { DriverFormData } from '@/features/drivers/schemas/driver.schemas';
 
 interface DriverState {

@@ -51,9 +51,10 @@ export function DocumentUploadDialog({ isOpen, onOpenChange }: DocumentUploadDia
     watch,
     formState: { errors },
   } = useForm<DocumentFormData>({
-    resolver: zodResolver(documentSchema),
+    resolver: zodResolver(documentSchema) as any,
     defaultValues: {
       entityType: 'Vehicle',
+      entityId: 0,
       documentType: '',
       title: '',
       fileUrl: 'https://example.com/simulated-upload.pdf', // Mock URL
@@ -118,8 +119,9 @@ export function DocumentUploadDialog({ isOpen, onOpenChange }: DocumentUploadDia
                   <Label htmlFor="entityType">Related To</Label>
                   <Select 
                     value={entityTypeValue} 
-                    onValueChange={(val: 'Vehicle' | 'Driver') => {
-                      setValue('entityType', val, { shouldValidate: true });
+                    onValueChange={(val) => {
+                      if (!val) return;
+                      setValue('entityType', val as 'Vehicle' | 'Driver', { shouldValidate: true });
                       setValue('entityId', 0); // Reset ID
                     }}
                   >
@@ -138,7 +140,9 @@ export function DocumentUploadDialog({ isOpen, onOpenChange }: DocumentUploadDia
                   <Label htmlFor="entityId">{entityTypeValue}</Label>
                   <Select 
                     value={entityIdValue ? entityIdValue.toString() : ''} 
-                    onValueChange={(val) => setValue('entityId', parseInt(val, 10), { shouldValidate: true })}
+                    onValueChange={(val) => {
+                      if (val) setValue('entityId', parseInt(val, 10), { shouldValidate: true });
+                    }}
                     disabled={!entityTypeValue}
                   >
                     <SelectTrigger className={errors.entityId ? 'border-destructive' : ''}>
@@ -166,7 +170,9 @@ export function DocumentUploadDialog({ isOpen, onOpenChange }: DocumentUploadDia
                   <Label htmlFor="documentType">Document Type</Label>
                   <Select 
                     value={docTypeValue} 
-                    onValueChange={(val) => setValue('documentType', val, { shouldValidate: true })}
+                    onValueChange={(val) => {
+                      if (val) setValue('documentType', val, { shouldValidate: true });
+                    }}
                   >
                     <SelectTrigger className={errors.documentType ? 'border-destructive' : ''}>
                       <SelectValue placeholder="Select type" />

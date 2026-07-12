@@ -42,7 +42,7 @@ export function RevenueChart({ data }: RevenueChartProps) {
                   border: '1px solid hsl(var(--border))',
                   borderRadius: 'var(--radius)'
                 }}
-                formatter={(value: number) => [formatCurrency(value), undefined]}
+                formatter={(value: any) => [formatCurrency(Number(value) || 0), undefined]}
               />
               <Legend wrapperStyle={{ paddingTop: '20px' }} />
               <Bar dataKey="revenue" name="Revenue" fill="hsl(var(--primary))" radius={[4, 4, 0, 0]} maxBarSize={50} />

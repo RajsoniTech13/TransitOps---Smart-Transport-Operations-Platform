@@ -43,7 +43,7 @@ export function CostBreakdownChart({ data }: CostBreakdownChartProps) {
                   border: '1px solid hsl(var(--border))',
                   borderRadius: 'var(--radius)'
                 }}
-                formatter={(value: number) => [formatCurrency(value), 'Amount']}
+                formatter={(value: any) => [formatCurrency(Number(value) || 0), 'Amount']}
               />
               <Legend layout="horizontal" verticalAlign="bottom" align="center" />
             </PieChart>

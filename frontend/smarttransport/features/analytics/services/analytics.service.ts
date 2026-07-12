@@ -37,7 +37,7 @@ export const analyticsService = {
 
     const fuelCost = MOCK_FUEL_LOGS.reduce((sum, f) => sum + f.cost, 0);
     const maintenanceCost = MOCK_MAINTENANCE.reduce((sum, m) => sum + m.cost, 0);
-    const otherCost = MOCK_EXPENSES.reduce((sum, e) => sum + e.amount, 0);
+    const otherCost = MOCK_EXPENSES.reduce((sum, e) => sum + e.cost, 0);
     
     const totalCosts = fuelCost + maintenanceCost + otherCost;
     const netProfit = totalRevenue - totalCosts;
@@ -75,7 +75,7 @@ export const analyticsService = {
     
     const fuelCost = MOCK_FUEL_LOGS.reduce((sum, f) => sum + f.cost, 0);
     const maintenanceCost = MOCK_MAINTENANCE.reduce((sum, m) => sum + m.cost, 0);
-    const otherCost = MOCK_EXPENSES.reduce((sum, e) => sum + e.amount, 0);
+    const otherCost = MOCK_EXPENSES.reduce((sum, e) => sum + e.cost, 0);
 
     return [
       { category: 'Fuel', amount: fuelCost, color: 'var(--chart-1)' },

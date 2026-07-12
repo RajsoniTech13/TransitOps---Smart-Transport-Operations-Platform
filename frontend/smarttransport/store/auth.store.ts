@@ -28,6 +28,7 @@ const MOCK_USER: User = {
   role: 'Fleet Manager',
   createdAt: new Date().toISOString(),
   updatedAt: new Date().toISOString(),
+  deletedAt: null,
 };
 
 export const useAuthStore = create<AuthState>()(

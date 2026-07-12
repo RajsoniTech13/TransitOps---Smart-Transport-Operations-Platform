@@ -3,11 +3,22 @@
 // ==============================================
 
 import { MOCK_MAINTENANCE } from '@/data/seed';
-import type { Maintenance, Vehicle } from '@/types/database.types';
+import type { MaintenanceLog as Maintenance, Vehicle } from '@/types/database.types';
 import type { MaintenanceFormData } from '../schemas/maintenance.schemas';
 import { vehicleService } from '@/features/vehicles/services/vehicle.service';
 
-let maintenanceRecords = [...MOCK_MAINTENANCE];
+import type { MaintenanceStatus } from '@/constants/enums';
+
+let maintenanceRecords: Maintenance[] = MOCK_MAINTENANCE.map(m => ({
+  id: m.id,
+  vehicleId: m.vehicleId,
+  description: m.description,
+  cost: m.cost,
+  status: m.status as MaintenanceStatus,
+  loggedDate: m.loggedDate || new Date().toISOString(),
+  resolvedDate: null,
+  createdAt: m.createdAt,
+}));
 
 export type MaintenanceWithVehicle = Maintenance & {
   vehicle?: Vehicle;
@@ -52,10 +63,10 @@ export const maintenanceService = {
     const newRecord: Maintenance = {
       ...data,
       id: Math.max(...maintenanceRecords.map(m => m.id)) + 1,
-      status: 'Scheduled',
-      date: new Date().toISOString(),
+      status: 'Open' as MaintenanceStatus,
+      loggedDate: new Date().toISOString(),
+      resolvedDate: null,
       createdAt: new Date().toISOString(),
-      updatedAt: new Date().toISOString(),
     };
     
     maintenanceRecords.push(newRecord);
@@ -74,8 +85,8 @@ export const maintenanceService = {
     
     maintenanceRecords[index] = {
       ...maintenanceRecords[index],
-      status: 'Completed',
-      updatedAt: new Date().toISOString(),
+      status: 'Completed' as MaintenanceStatus,
+      resolvedDate: new Date().toISOString(),
     };
     
     // Set vehicle back to 'Available' (assuming no other active maintenance, but for demo we just set it)

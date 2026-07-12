@@ -1,6 +1,7 @@
 import { create } from 'zustand';
 import { vehicleService } from '@/features/vehicles/services/vehicle.service';
-import type { Vehicle, VehicleStatus } from '@/types/database.types';
+import type { Vehicle } from '@/types/database.types';
+import type { VehicleStatus } from '@/constants/enums';
 import type { VehicleFormData } from '@/features/vehicles/schemas/vehicle.schemas';
 
 interface VehicleState {

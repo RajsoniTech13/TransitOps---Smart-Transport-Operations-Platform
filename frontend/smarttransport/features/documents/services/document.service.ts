@@ -3,12 +3,32 @@
 // ==============================================
 
 import { MOCK_DOCUMENTS } from '@/data/seed';
-import type { Document, Vehicle, Driver } from '@/types/database.types';
+import type { Vehicle, Driver } from '@/types/database.types';
 import type { DocumentFormData } from '../schemas/document.schemas';
 import { vehicleService } from '@/features/vehicles/services/vehicle.service';
 import { driverService } from '@/features/drivers/services/driver.service';
 
-let documents = [...MOCK_DOCUMENTS];
+let documents: Document[] = MOCK_DOCUMENTS.map(doc => ({
+  id: doc.id,
+  entityType: 'Vehicle',
+  entityId: doc.vehicleId,
+  documentType: doc.documentName,
+  title: doc.documentName,
+  fileUrl: doc.documentUrl,
+  expiryDate: doc.expiryDate,
+  uploadedAt: doc.createdAt
+}));
+
+export interface Document {
+  id: number;
+  entityType: 'Vehicle' | 'Driver';
+  entityId: number;
+  documentType: string;
+  title: string;
+  fileUrl: string;
+  expiryDate: string | null;
+  uploadedAt: string;
+}
 
 export type DocumentWithEntity = Document & {
   vehicle?: Vehicle;

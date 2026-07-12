@@ -6,9 +6,7 @@
 
 import { useState } from 'react';
 import { useRouter } from 'next/navigation';
-import { useForm } from 'react-form-hook'; // Wait, let's use the actual react-hook-form
-// wait, fixing import
-import { useForm as useReactHookForm } from 'react-hook-form';
+import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { toast } from 'sonner';
 
@@ -25,11 +23,7 @@ export function LoginForm() {
   const login = useAuthStore((state) => state.login);
   const [isSubmitting, setIsSubmitting] = useState(false);
 
-  const {
-    register,
-    handleSubmit,
-    formState: { errors },
-  } = useReactHookForm<LoginFormData>({
+  const { register, handleSubmit, formState: { errors } } = useForm<LoginFormData>({
     resolver: zodResolver(loginSchema),
     defaultValues: {
       email: 'raj@transitops.com',
@@ -50,6 +44,7 @@ export function LoginForm() {
       role: 'Fleet Manager', // Default for demo, can be switched via RoleSwitcher
       createdAt: new Date().toISOString(),
       updatedAt: new Date().toISOString(),
+      deletedAt: null,
     };
     
     login(mockUser);

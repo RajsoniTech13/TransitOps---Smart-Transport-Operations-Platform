@@ -41,7 +41,7 @@ export function DriverFormSheet({ isOpen, onOpenChange, driver }: DriverFormShee
     watch,
     formState: { errors },
   } = useForm<DriverFormData>({
-    resolver: zodResolver(driverSchema),
+    resolver: zodResolver(driverSchema) as any,
     defaultValues: {
       name: '',
       licenseNumber: '',
@@ -153,7 +153,9 @@ export function DriverFormSheet({ isOpen, onOpenChange, driver }: DriverFormShee
                   <Label htmlFor="licenseCategory">License Category</Label>
                   <Select 
                     value={categoryValue} 
-                    onValueChange={(val) => setValue('licenseCategory', val, { shouldValidate: true })}
+                    onValueChange={(val) => {
+                      if (val) setValue('licenseCategory', val, { shouldValidate: true });
+                    }}
                   >
                     <SelectTrigger id="licenseCategory" className={errors.licenseCategory ? 'border-destructive' : ''}>
                       <SelectValue placeholder="Select category" />

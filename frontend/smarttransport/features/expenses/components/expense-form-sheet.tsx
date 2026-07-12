@@ -48,7 +48,7 @@ export function ExpenseFormSheet({ isOpen, onOpenChange }: ExpenseFormSheetProps
     watch,
     formState: { errors },
   } = useForm<ExpenseFormData>({
-    resolver: zodResolver(expenseSchema),
+    resolver: zodResolver(expenseSchema) as any,
     defaultValues: {
       category: '',
       amount: 0,
@@ -98,7 +98,9 @@ export function ExpenseFormSheet({ isOpen, onOpenChange }: ExpenseFormSheetProps
                 <Label htmlFor="vehicleId">Vehicle</Label>
                 <Select 
                   value={vehicleIdValue ? vehicleIdValue.toString() : ''} 
-                  onValueChange={(val) => setValue('vehicleId', parseInt(val, 10), { shouldValidate: true })}
+                  onValueChange={(val) => {
+                    if (val) setValue('vehicleId', parseInt(val, 10), { shouldValidate: true });
+                  }}
                 >
                   <SelectTrigger className={errors.vehicleId ? 'border-destructive' : ''}>
                     <SelectValue placeholder="Select vehicle" />
@@ -118,7 +120,9 @@ export function ExpenseFormSheet({ isOpen, onOpenChange }: ExpenseFormSheetProps
                 <Label htmlFor="category">Category</Label>
                 <Select 
                   value={categoryValue} 
-                  onValueChange={(val) => setValue('category', val, { shouldValidate: true })}
+                  onValueChange={(val) => {
+                    if (val) setValue('category', val, { shouldValidate: true });
+                  }}
                 >
                   <SelectTrigger className={errors.category ? 'border-destructive' : ''}>
                     <SelectValue placeholder="Select category" />

@@ -50,16 +50,16 @@ export function Header({ role, userName, userEmail }: HeaderProps) {
       <div className="flex items-center gap-4">
         {/* Mobile Menu Trigger */}
         <Sheet open={mobileMenuOpen} onOpenChange={setMobileMenuOpen}>
-          <SheetTrigger asChild>
+          <SheetTrigger render={
             <Button
               variant="ghost"
               size="icon"
-              className="md:hidden"
-              aria-label="Open menu"
+              className="mr-2 md:hidden"
+              aria-label="Toggle Menu"
             >
-              <Menu className="size-5" />
+              <Menu className="h-5 w-5" />
             </Button>
-          </SheetTrigger>
+          } />
           <SheetContent side="left" className="p-0 w-72">
             <SheetTitle className="sr-only">Navigation Menu</SheetTitle>
             <Sidebar role={role} onNavigate={() => setMobileMenuOpen(false)} />
@@ -85,21 +85,17 @@ export function Header({ role, userName, userEmail }: HeaderProps) {
 
         {/* User Profile Dropdown */}
         <DropdownMenu>
-          <DropdownMenuTrigger asChild>
-            <Button
-              variant="ghost"
-              className="relative size-9 rounded-full"
-            >
-              <Avatar className="size-9">
-                {/* Fallback to initials if no image */}
-                <AvatarImage src="" alt={userName} />
-                <AvatarFallback className="bg-primary/10 text-primary">
-                  {getInitials(userName)}
+          <DropdownMenuTrigger render={
+            <Button variant="ghost" className="relative h-10 w-10 rounded-full">
+              <Avatar className="h-10 w-10 border-2 border-primary/20">
+                <AvatarImage src={`https://ui-avatars.com/api/?name=${userName || 'User'}&background=10b981&color=fff`} alt={userName} />
+                <AvatarFallback className="bg-primary/10 text-primary font-medium">
+                  {userName?.substring(0, 2).toUpperCase() || 'U'}
                 </AvatarFallback>
               </Avatar>
             </Button>
-          </DropdownMenuTrigger>
-          <DropdownMenuContent className="w-56" align="end" forceMount>
+          } />
+          <DropdownMenuContent className="w-56" align="end">
             <DropdownMenuLabel className="font-normal">
               <div className="flex flex-col space-y-1">
                 <p className="text-sm font-medium leading-none">{userName}</p>

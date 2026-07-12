@@ -11,6 +11,9 @@ interface KPIGridProps {
   monthlyRevenue: number;
 }
 
+import { motion } from 'framer-motion';
+import { VARIANTS } from '@/design-system/animations';
+
 export function KPIGrid({
   totalVehicles,
   activeTrips,
@@ -18,31 +21,36 @@ export function KPIGrid({
   monthlyRevenue,
 }: KPIGridProps) {
   return (
-    <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+    <motion.div 
+      className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4"
+      variants={VARIANTS.staggerContainer}
+      initial="initial"
+      animate="animate"
+    >
       <MetricCard
-        title="Total Vehicles"
+        label="Total Vehicles"
         value={totalVehicles.toString()}
-        icon={<Truck className="size-4" />}
-        trend={{ value: 4.5, isPositive: true }}
+        icon={Truck}
+        trend={4.5}
       />
       <MetricCard
-        title="Active Trips"
+        label="Active Trips"
         value={activeTrips.toString()}
-        icon={<Route className="size-4" />}
-        trend={{ value: 12, isPositive: true }}
+        icon={Route}
+        trend={12}
       />
       <MetricCard
-        title="Available Drivers"
+        label="Available Drivers"
         value={availableDrivers.toString()}
-        icon={<Users className="size-4" />}
-        trend={{ value: 2.1, isPositive: false }}
+        icon={Users}
+        trend={-2.1}
       />
       <MetricCard
-        title="Monthly Revenue"
+        label="Monthly Revenue"
         value={formatCurrency(monthlyRevenue)}
-        icon={<IndianRupee className="size-4" />}
-        trend={{ value: 8.2, isPositive: true }}
+        icon={IndianRupee}
+        trend={8.2}
       />
-    </div>
+    </motion.div>
   );
 }

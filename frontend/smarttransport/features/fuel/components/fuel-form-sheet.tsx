@@ -50,7 +50,7 @@ export function FuelFormSheet({ isOpen, onOpenChange }: FuelFormSheetProps) {
     watch,
     formState: { errors },
   } = useForm<FuelFormData>({
-    resolver: zodResolver(fuelSchema),
+    resolver: zodResolver(fuelSchema) as any,
     defaultValues: {
       liters: 0,
       cost: 0,
@@ -97,6 +97,7 @@ export function FuelFormSheet({ isOpen, onOpenChange }: FuelFormSheetProps) {
                 <Select 
                   value={vehicleIdValue ? vehicleIdValue.toString() : ''} 
                   onValueChange={(val) => {
+                    if (!val) return;
                     setValue('vehicleId', parseInt(val, 10), { shouldValidate: true });
                     setValue('tripId', undefined); // Reset trip on vehicle change
                   }}
@@ -119,7 +120,10 @@ export function FuelFormSheet({ isOpen, onOpenChange }: FuelFormSheetProps) {
                 <Label htmlFor="tripId">Associated Trip (Optional)</Label>
                 <Select 
                   value={tripIdValue ? tripIdValue.toString() : 'none'} 
-                  onValueChange={(val) => setValue('tripId', val === 'none' ? undefined : parseInt(val, 10))}
+                  onValueChange={(val) => {
+                    if (val === null) return;
+                    setValue('tripId', val === 'none' ? undefined : parseInt(val, 10), { shouldValidate: true });
+                  }}
                   disabled={!vehicleIdValue}
                 >
                   <SelectTrigger>

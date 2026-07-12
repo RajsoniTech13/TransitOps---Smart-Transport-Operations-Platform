@@ -70,9 +70,9 @@ export function Breadcrumbs() {
     <BreadcrumbWrapper className="hidden md:flex">
       <BreadcrumbList>
         <BreadcrumbItem>
-          <BreadcrumbLink asChild>
+          <BreadcrumbLink render={
             <Link href="/">Dashboard</Link>
-          </BreadcrumbLink>
+          } />
         </BreadcrumbItem>
 
         {breadcrumbs.map((crumb) => (
@@ -84,11 +84,11 @@ export function Breadcrumbs() {
                   {crumb.label}
                 </BreadcrumbPage>
               ) : (
-                <BreadcrumbLink asChild>
+                <BreadcrumbLink render={
                   <Link href={crumb.href} className="max-w-[150px] truncate md:max-w-none">
                     {crumb.label}
                   </Link>
-                </BreadcrumbLink>
+                } />
               )}
             </BreadcrumbItem>
           </div>

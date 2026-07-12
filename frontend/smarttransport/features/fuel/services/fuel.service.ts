@@ -56,7 +56,7 @@ export const fuelService = {
       ...data,
       id: Math.max(...fuelLogs.map(l => l.id)) + 1,
       tripId: data.tripId || null,
-      date: new Date().toISOString(),
+      loggedDate: new Date().toISOString(),
       createdAt: new Date().toISOString(),
     };
     

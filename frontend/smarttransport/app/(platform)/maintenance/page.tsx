@@ -69,7 +69,7 @@ export default function MaintenancePage() {
       id: 'actions',
       cell: ({ row }) => {
         const record = row.original;
-        const isScheduled = record.status === 'Scheduled';
+        const isScheduled = record.status === 'Open';
 
         if (!isScheduled || !can('update', 'vehicles')) return null;
 
@@ -96,7 +96,7 @@ export default function MaintenancePage() {
                   title="Complete Maintenance"
                   description={`Are you sure you want to mark this maintenance log as completed? The vehicle (${record.vehicle?.registrationNumber}) will be marked as Available.`}
                   confirmLabel="Complete"
-                  onConfirm={() => completeRecord(record.id)}
+                  onConfirm={async () => { await completeRecord(record.id); }}
                 />
               )}
             </DropdownMenuContent>

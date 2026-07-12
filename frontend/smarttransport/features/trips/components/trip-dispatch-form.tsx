@@ -43,7 +43,7 @@ export function TripDispatchForm({ isOpen, onOpenChange, onSuccess }: TripDispat
     watch,
     formState: { errors },
   } = useForm<TripFormData>({
-    resolver: zodResolver(tripSchema),
+    resolver: zodResolver(tripSchema) as any,
     defaultValues: {
       source: '',
       destination: '',
@@ -135,7 +135,9 @@ export function TripDispatchForm({ isOpen, onOpenChange, onSuccess }: TripDispat
                   <Label htmlFor="vehicleId">Vehicle</Label>
                   <Select 
                     value={vehicleIdValue ? vehicleIdValue.toString() : ''} 
-                    onValueChange={(val) => setValue('vehicleId', parseInt(val, 10), { shouldValidate: true })}
+                    onValueChange={(val) => {
+                      if (val) setValue('vehicleId', parseInt(val, 10), { shouldValidate: true });
+                    }}
                     disabled={resourcesLoading}
                   >
                     <SelectTrigger className={errors.vehicleId ? 'border-destructive' : ''}>
@@ -156,7 +158,9 @@ export function TripDispatchForm({ isOpen, onOpenChange, onSuccess }: TripDispat
                   <Label htmlFor="driverId">Driver</Label>
                   <Select 
                     value={driverIdValue ? driverIdValue.toString() : ''} 
-                    onValueChange={(val) => setValue('driverId', parseInt(val, 10), { shouldValidate: true })}
+                    onValueChange={(val) => {
+                      if (val) setValue('driverId', parseInt(val, 10), { shouldValidate: true });
+                    }}
                     disabled={resourcesLoading}
                   >
                     <SelectTrigger className={errors.driverId ? 'border-destructive' : ''}>

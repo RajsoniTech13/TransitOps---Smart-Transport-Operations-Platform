@@ -41,7 +41,7 @@ export function VehicleFormSheet({ isOpen, onOpenChange, vehicle }: VehicleFormS
     watch,
     formState: { errors },
   } = useForm<VehicleFormData>({
-    resolver: zodResolver(vehicleSchema),
+    resolver: zodResolver(vehicleSchema) as any,
     defaultValues: {
       vehicleName: '',
       registrationNumber: '',
@@ -150,7 +150,9 @@ export function VehicleFormSheet({ isOpen, onOpenChange, vehicle }: VehicleFormS
                   <Label htmlFor="type">Type</Label>
                   <Select 
                     value={typeValue} 
-                    onValueChange={(val) => setValue('type', val, { shouldValidate: true })}
+                    onValueChange={(val) => {
+                      if (val) setValue('type', val, { shouldValidate: true });
+                    }}
                   >
                     <SelectTrigger id="type" className={errors.type ? 'border-destructive' : ''}>
                       <SelectValue placeholder="Select type" />

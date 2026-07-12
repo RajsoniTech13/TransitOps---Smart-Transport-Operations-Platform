@@ -3,12 +3,16 @@
 // ==============================================
 
 import { MOCK_TRIPS, MOCK_VEHICLES, MOCK_DRIVERS } from '@/data/seed';
-import type { Trip, TripStatus, Vehicle, Driver } from '@/types/database.types';
+import type { Trip, Vehicle, Driver } from '@/types/database.types';
+import type { TripStatus } from '@/constants/enums';
 import type { TripFormData, TripCompleteData } from '../schemas/trip.schemas';
 import { vehicleService } from '@/features/vehicles/services/vehicle.service';
 import { driverService } from '@/features/drivers/services/driver.service';
 
-let trips = [...MOCK_TRIPS];
+let trips: Trip[] = MOCK_TRIPS.map(t => ({
+  ...t,
+  status: t.status as TripStatus,
+}));
 
 export type TripWithRelations = Trip & {
   vehicle?: Vehicle;
@@ -70,7 +74,7 @@ export const tripService = {
       startOdometer: vehicle.currentOdometer,
       endOdometer: null,
       fuelConsumed: null,
-      status: 'Dispatched',
+      status: 'Dispatched' as TripStatus,
       dispatchedAt: new Date().toISOString(),
       completedAt: null,
       createdAt: new Date().toISOString(),
@@ -99,7 +103,7 @@ export const tripService = {
     // Update trip
     trips[index] = {
       ...trip,
-      status: 'Completed',
+      status: 'Completed' as TripStatus,
       endOdometer: data.endOdometer,
       fuelConsumed: data.fuelConsumed,
       completedAt: new Date().toISOString(),
@@ -129,7 +133,7 @@ export const tripService = {
 
     trips[index] = {
       ...trip,
-      status: 'Cancelled',
+      status: 'Cancelled' as TripStatus,
       updatedAt: new Date().toISOString(),
     };
 

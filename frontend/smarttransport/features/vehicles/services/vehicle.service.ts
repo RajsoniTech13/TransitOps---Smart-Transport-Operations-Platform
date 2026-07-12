@@ -3,11 +3,16 @@
 // ==============================================
 
 import { MOCK_VEHICLES } from '@/data/seed';
-import type { Vehicle, VehicleStatus } from '@/types/database.types';
+import type { Vehicle } from '@/types/database.types';
+import type { VehicleStatus } from '@/constants/enums';
 import type { VehicleFormData } from '../schemas/vehicle.schemas';
 
 // In-memory array to simulate database mutations during a session
-let vehicles = [...MOCK_VEHICLES];
+let vehicles: Vehicle[] = MOCK_VEHICLES.map(v => ({
+  ...v,
+  status: v.status as VehicleStatus,
+  deletedAt: null,
+}));
 
 export const vehicleService = {
   async getAll(): Promise<Vehicle[]> {
@@ -31,6 +36,7 @@ export const vehicleService = {
       status: 'Available',
       createdAt: new Date().toISOString(),
       updatedAt: new Date().toISOString(),
+      deletedAt: null,
     };
     vehicles.push(newVehicle);
     return newVehicle;

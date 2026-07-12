@@ -1,4 +1,5 @@
 import { useMemo } from 'react';
+import type { TripWithRelations } from '@/features/trips/services/trip.service';
 import { MOCK_VEHICLES, MOCK_DRIVERS, MOCK_TRIPS, MOCK_MAINTENANCE } from '@/data/seed';
 import { addDays, isBefore } from 'date-fns';
 
@@ -36,7 +37,7 @@ export function useDashboardMetrics() {
         // Hydrate relations manually since we are bypassing the service layer for now
         const vehicle = MOCK_VEHICLES.find(v => v.id === trip.vehicleId);
         const driver = MOCK_DRIVERS.find(d => d.id === trip.driverId);
-        return { ...trip, vehicle, driver };
+        return { ...trip, vehicle, driver } as unknown as TripWithRelations;
       });
 
     // Alerts Panel

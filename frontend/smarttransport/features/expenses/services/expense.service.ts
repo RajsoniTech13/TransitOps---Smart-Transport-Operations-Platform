@@ -7,7 +7,12 @@ import type { Expense, Vehicle } from '@/types/database.types';
 import type { ExpenseFormData } from '../schemas/expense.schemas';
 import { vehicleService } from '@/features/vehicles/services/vehicle.service';
 
-let expenses = [...MOCK_EXPENSES];
+import type { ExpenseType } from '@/constants/enums';
+
+let expenses: Expense[] = MOCK_EXPENSES.map(e => ({
+  ...e,
+  expenseType: e.expenseType as ExpenseType,
+}));
 
 export type ExpenseWithVehicle = Expense & {
   vehicle?: Vehicle;
@@ -35,8 +40,13 @@ export const expenseService = {
     await vehicleService.getById(data.vehicleId);
 
     const newExpense: Expense = {
-      ...data,
       id: Math.max(...expenses.map(e => e.id)) + 1,
+      vehicleId: data.vehicleId,
+      tripId: null,
+      expenseType: data.category as ExpenseType,
+      cost: data.amount,
+      description: data.description,
+      loggedDate: data.date,
       createdAt: new Date().toISOString(),
     };
     
