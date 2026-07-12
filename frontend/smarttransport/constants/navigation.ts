@@ -27,7 +27,11 @@ export const NAVIGATION: NavItem[] = [
     label: 'Vehicles',
     href: '/vehicles',
     icon: Truck,
+<<<<<<< HEAD
     roles: ['Fleet Manager', 'Safety Officer', 'Financial Analyst', 'Driver'],
+=======
+    roles: ['Fleet Manager'],
+>>>>>>> c303fd5eb412d499f8faa94ef6d62133191734de
   },
   {
     label: 'Drivers',
@@ -45,13 +49,21 @@ export const NAVIGATION: NavItem[] = [
     label: 'Maintenance',
     href: '/maintenance',
     icon: Wrench,
+<<<<<<< HEAD
     roles: ['Fleet Manager', 'Safety Officer'],
+=======
+    roles: ['Fleet Manager'],
+>>>>>>> c303fd5eb412d499f8faa94ef6d62133191734de
   },
   {
     label: 'Fuel',
     href: '/fuel',
     icon: Fuel,
+<<<<<<< HEAD
     roles: ['Fleet Manager', 'Financial Analyst', 'Safety Officer'],
+=======
+    roles: ['Fleet Manager', 'Financial Analyst'],
+>>>>>>> c303fd5eb412d499f8faa94ef6d62133191734de
   },
   {
     label: 'Expenses',

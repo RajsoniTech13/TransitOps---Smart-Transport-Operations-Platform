@@ -10,6 +10,10 @@ import type { FuelLogWithRelations } from '@/features/fuel/services/fuel.service
 import { FuelFormSheet } from '@/features/fuel/components/fuel-form-sheet';
 import { usePermissions } from '@/features/authentication/hooks/use-permissions';
 import { formatCurrency } from '@/lib/utils';
+<<<<<<< HEAD
+=======
+import { formatDate } from '@/lib/date';
+>>>>>>> c303fd5eb412d499f8faa94ef6d62133191734de
 import { Badge } from '@/components/ui/badge';
 import Link from 'next/link';
 
@@ -60,12 +64,21 @@ export default function FuelPage() {
     {
       accessorKey: 'cost',
       header: 'Cost',
+<<<<<<< HEAD
       cell: ({ row }) => <div>{formatCurrency(row.getValue('cost'))}</div>,
     },
     {
       accessorKey: 'date',
       header: 'Date logged',
       cell: ({ row }) => <div>{new Date(row.getValue('date')).toLocaleString()}</div>,
+=======
+      cell: ({ row }) => <div className="font-medium">{formatCurrency(row.getValue('cost'))}</div>,
+    },
+    {
+      accessorKey: 'loggedDate',
+      header: 'Date',
+      cell: ({ row }) => <div>{formatDate(row.getValue('loggedDate'))}</div>,
+>>>>>>> c303fd5eb412d499f8faa94ef6d62133191734de
     },
   ];
 

@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 'use client';
 import { ShieldAlert } from "lucide-react";
 
@@ -50,4 +51,10 @@ export default function DashboardPage() {
       </div>
     </div>
   );
+=======
+import { redirect } from 'next/navigation';
+
+export default function PlatformIndexPage() {
+  redirect('/dashboard');
+>>>>>>> c303fd5eb412d499f8faa94ef6d62133191734de
 }

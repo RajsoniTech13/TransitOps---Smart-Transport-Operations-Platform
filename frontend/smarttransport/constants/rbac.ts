@@ -49,18 +49,27 @@ const PERMISSION_MATRIX: Record<UserRole, Partial<Record<Resource, Action[]>>> =
   },
   'Safety Officer': {
     dashboard:   ['view'],
+<<<<<<< HEAD
     vehicles:    ['view'],
     drivers:     ['view'],
     maintenance: ['view', 'create'],
     fuel:        ['view'],
     analytics:   ['view', 'export'],
     documents:   ['view'],
+=======
+    drivers:     ['view', 'update'],
+    analytics:   ['view', 'export'],
+    documents:   ['view', 'create', 'update', 'delete'],
+>>>>>>> c303fd5eb412d499f8faa94ef6d62133191734de
     settings:    ['view', 'update'],
   },
   'Financial Analyst': {
     dashboard: ['view'],
+<<<<<<< HEAD
     vehicles:  ['view'],
     drivers:   ['view'],
+=======
+>>>>>>> c303fd5eb412d499f8faa94ef6d62133191734de
     fuel:      ['view', 'create'],
     expenses:  ['view', 'create', 'update', 'delete'],
     analytics: ['view', 'export'],

@@ -32,7 +32,11 @@ export function RevenueChart({ data }: RevenueChartProps) {
                 axisLine={false} 
                 tickLine={false} 
                 tick={{ fill: 'hsl(var(--muted-foreground))', fontSize: 12 }}
+<<<<<<< HEAD
                 tickFormatter={(value) => `₹\${(value / 1000).toFixed(0)}k`} 
+=======
+                tickFormatter={(value) => `₹${(value / 1000).toFixed(0)}k`} 
+>>>>>>> c303fd5eb412d499f8faa94ef6d62133191734de
                 dx={-10}
               />
               <Tooltip 
@@ -45,8 +49,13 @@ export function RevenueChart({ data }: RevenueChartProps) {
                 formatter={(value: any) => [formatCurrency(Number(value) || 0), undefined]}
               />
               <Legend wrapperStyle={{ paddingTop: '20px' }} />
+<<<<<<< HEAD
               <Bar dataKey="revenue" name="Revenue" fill="hsl(var(--primary))" radius={[4, 4, 0, 0]} maxBarSize={50} />
               <Bar dataKey="costs" name="Costs" fill="hsl(var(--destructive)/0.7)" radius={[4, 4, 0, 0]} maxBarSize={50} />
+=======
+              <Bar dataKey="revenue" name="Revenue" fill="var(--primary)" radius={[4, 4, 0, 0]} maxBarSize={50} />
+              <Bar dataKey="costs" name="Costs" fill="var(--destructive)" radius={[4, 4, 0, 0]} maxBarSize={50} />
+>>>>>>> c303fd5eb412d499f8faa94ef6d62133191734de
             </BarChart>
           </ResponsiveContainer>
         </div>

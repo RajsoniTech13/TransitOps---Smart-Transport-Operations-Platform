@@ -36,13 +36,21 @@ export function AlertsPanel({ alerts }: AlertsPanelProps) {
               {alerts.map((alert) => (
                 <div
                   key={alert.id}
+<<<<<<< HEAD
                   className={`flex items-start gap-3 rounded-lg border p-3 text-sm transition-colors \${
+=======
+                  className={`flex items-start gap-3 rounded-lg border p-3 text-sm transition-colors ${
+>>>>>>> c303fd5eb412d499f8faa94ef6d62133191734de
                     alert.type === 'error'
                       ? 'border-destructive/20 bg-destructive/5 text-destructive-foreground'
                       : 'border-warning/20 bg-warning/5 text-warning-foreground'
                   }`}
                 >
+<<<<<<< HEAD
                   <AlertTriangle className={`mt-0.5 size-4 shrink-0 \${alert.type === 'error' ? 'text-destructive' : 'text-warning'}`} />
+=======
+                  <AlertTriangle className={`mt-0.5 size-4 shrink-0 ${alert.type === 'error' ? 'text-destructive' : 'text-warning'}`} />
+>>>>>>> c303fd5eb412d499f8faa94ef6d62133191734de
                   <div className="flex flex-col gap-1">
                     <span className="font-semibold">{alert.title}</span>
                     <span className="text-muted-foreground">{alert.description}</span>

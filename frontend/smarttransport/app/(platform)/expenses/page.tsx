@@ -10,6 +10,10 @@ import type { ExpenseWithVehicle } from '@/features/expenses/services/expense.se
 import { ExpenseFormSheet } from '@/features/expenses/components/expense-form-sheet';
 import { usePermissions } from '@/features/authentication/hooks/use-permissions';
 import { formatCurrency } from '@/lib/utils';
+<<<<<<< HEAD
+=======
+import { formatDate } from '@/lib/date';
+>>>>>>> c303fd5eb412d499f8faa94ef6d62133191734de
 import { Badge } from '@/components/ui/badge';
 
 export default function ExpensesPage() {
@@ -49,6 +53,7 @@ export default function ExpensesPage() {
       cell: ({ row }) => <div className="max-w-[250px] truncate">{row.getValue('description')}</div>,
     },
     {
+<<<<<<< HEAD
       accessorKey: 'amount',
       header: 'Amount',
       cell: ({ row }) => <div className="font-medium">{formatCurrency(row.getValue('amount'))}</div>,
@@ -57,6 +62,16 @@ export default function ExpensesPage() {
       accessorKey: 'date',
       header: 'Date',
       cell: ({ row }) => <div>{new Date(row.getValue('date')).toLocaleDateString()}</div>,
+=======
+      accessorKey: 'cost',
+      header: 'Amount',
+      cell: ({ row }) => <div className="font-medium">{formatCurrency(row.getValue('cost'))}</div>,
+    },
+    {
+      accessorKey: 'loggedDate',
+      header: 'Date',
+      cell: ({ row }) => <div>{formatDate(row.getValue('loggedDate'))}</div>,
+>>>>>>> c303fd5eb412d499f8faa94ef6d62133191734de
     },
   ];
 

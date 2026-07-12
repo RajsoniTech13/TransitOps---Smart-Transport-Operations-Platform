@@ -18,10 +18,17 @@ export function VehicleStatusDonut({ data }: VehicleStatusDonutProps) {
   
   // Custom colors matching the semantic status colors
   const COLORS = {
+<<<<<<< HEAD
     'Available': 'hsl(var(--success))',
     'On Trip': 'hsl(var(--info))',
     'In Shop': 'hsl(var(--warning))',
     'Retired': 'hsl(var(--muted-foreground))',
+=======
+    'Available': '#10b981', // Emerald 500
+    'On Trip': '#0ea5e9',   // Sky 500
+    'In Shop': '#f59e0b',   // Amber 500
+    'Retired': '#64748b',   // Slate 500
+>>>>>>> c303fd5eb412d499f8faa94ef6d62133191734de
   };
 
   return (
@@ -44,8 +51,13 @@ export function VehicleStatusDonut({ data }: VehicleStatusDonutProps) {
               >
                 {data.map((entry, index) => (
                   <Cell 
+<<<<<<< HEAD
                     key={`cell-\${index}`} 
                     fill={COLORS[entry.name as keyof typeof COLORS] || 'hsl(var(--primary))'} 
+=======
+                    key={`cell-${index}`} 
+                    fill={COLORS[entry.name as keyof typeof COLORS] || '#10b981'} 
+>>>>>>> c303fd5eb412d499f8faa94ef6d62133191734de
                     stroke="var(--background)"
                     strokeWidth={2}
                   />
