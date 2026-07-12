@@ -10,6 +10,7 @@ import type { ExpenseWithVehicle } from '@/features/expenses/services/expense.se
 import { ExpenseFormSheet } from '@/features/expenses/components/expense-form-sheet';
 import { usePermissions } from '@/features/authentication/hooks/use-permissions';
 import { formatCurrency } from '@/lib/utils';
+import { formatDate } from '@/lib/date';
 import { Badge } from '@/components/ui/badge';
 
 export default function ExpensesPage() {
@@ -49,14 +50,14 @@ export default function ExpensesPage() {
       cell: ({ row }) => <div className="max-w-[250px] truncate">{row.getValue('description')}</div>,
     },
     {
-      accessorKey: 'amount',
+      accessorKey: 'cost',
       header: 'Amount',
-      cell: ({ row }) => <div className="font-medium">{formatCurrency(row.getValue('amount'))}</div>,
+      cell: ({ row }) => <div className="font-medium">{formatCurrency(row.getValue('cost'))}</div>,
     },
     {
-      accessorKey: 'date',
+      accessorKey: 'loggedDate',
       header: 'Date',
-      cell: ({ row }) => <div>{new Date(row.getValue('date')).toLocaleDateString()}</div>,
+      cell: ({ row }) => <div>{formatDate(row.getValue('loggedDate'))}</div>,
     },
   ];
 

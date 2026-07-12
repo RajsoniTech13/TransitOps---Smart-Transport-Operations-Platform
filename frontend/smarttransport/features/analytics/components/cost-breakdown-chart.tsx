@@ -10,8 +10,8 @@ interface CostBreakdownChartProps {
 }
 
 export function CostBreakdownChart({ data }: CostBreakdownChartProps) {
-  // Map standard chart colors if not provided
-  const COLORS = ['hsl(var(--chart-1))', 'hsl(var(--chart-2))', 'hsl(var(--chart-3))', 'hsl(var(--chart-4))', 'hsl(var(--chart-5))'];
+  // Map standard chart colors using hex for Recharts compatibility
+  const COLORS = ['#10b981', '#0ea5e9', '#f59e0b', '#8b5cf6', '#ec4899'];
 
   return (
     <Card className="col-span-1">
@@ -27,14 +27,14 @@ export function CostBreakdownChart({ data }: CostBreakdownChartProps) {
                 data={data}
                 cx="50%"
                 cy="50%"
-                innerRadius={60}
-                outerRadius={100}
+                innerRadius={70}
+                outerRadius={120}
                 paddingAngle={5}
                 dataKey="amount"
                 nameKey="category"
               >
                 {data.map((entry, index) => (
-                  <Cell key={`cell-\${index}`} fill={entry.color || COLORS[index % COLORS.length]} />
+                  <Cell key={`cell-${index}`} fill={entry.color || COLORS[index % COLORS.length]} stroke="var(--background)" strokeWidth={2} />
                 ))}
               </Pie>
               <Tooltip 
@@ -45,7 +45,7 @@ export function CostBreakdownChart({ data }: CostBreakdownChartProps) {
                 }}
                 formatter={(value: any) => [formatCurrency(Number(value) || 0), 'Amount']}
               />
-              <Legend layout="horizontal" verticalAlign="bottom" align="center" />
+              <Legend layout="horizontal" verticalAlign="bottom" align="center" wrapperStyle={{ paddingTop: '20px' }} />
             </PieChart>
           </ResponsiveContainer>
         </div>

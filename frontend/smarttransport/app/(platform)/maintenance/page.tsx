@@ -10,6 +10,7 @@ import type { MaintenanceWithVehicle } from '@/features/maintenance/services/mai
 import { MaintenanceFormSheet } from '@/features/maintenance/components/maintenance-form-sheet';
 import { usePermissions } from '@/features/authentication/hooks/use-permissions';
 import { formatCurrency } from '@/lib/utils';
+import { formatDate } from '@/lib/date';
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -61,9 +62,9 @@ export default function MaintenancePage() {
       cell: ({ row }) => <div>{formatCurrency(row.getValue('cost'))}</div>,
     },
     {
-      accessorKey: 'date',
+      accessorKey: 'loggedDate',
       header: 'Date',
-      cell: ({ row }) => <div>{new Date(row.getValue('date')).toLocaleDateString()}</div>,
+      cell: ({ row }) => <div>{formatDate(row.getValue('loggedDate'))}</div>,
     },
     {
       id: 'actions',
