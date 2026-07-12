@@ -24,23 +24,10 @@ export default function MaintenancePage() {
   const { can } = usePermissions();
   
   const [isFormOpen, setIsFormOpen] = useState(false);
-  const [isCompleteOpen, setIsCompleteOpen] = useState(false);
-  const [selectedRecord, setSelectedRecord] = useState<MaintenanceWithVehicle | null>(null);
 
   useEffect(() => {
     fetchRecords();
   }, [fetchRecords]);
-
-  const handleComplete = (record: MaintenanceWithVehicle) => {
-    setSelectedRecord(record);
-    setIsCompleteOpen(true);
-  };
-
-  const executeComplete = async () => {
-    if (selectedRecord) {
-      await completeRecord(selectedRecord.id);
-    }
-  };
 
   const columns: ColumnDef<MaintenanceWithVehicle>[] = [
     {
@@ -96,9 +83,22 @@ export default function MaintenancePage() {
             </DropdownMenuTrigger>
             <DropdownMenuContent align="end">
               <DropdownMenuLabel>Actions</DropdownMenuLabel>
-              <DropdownMenuItem onClick={() => handleComplete(record)}>
-                <CheckCircle className="mr-2 size-4 text-success" /> Mark Completed
-              </DropdownMenuItem>
+              {can('manage', 'maintenance') && record.status === 'Open' && (
+                <ConfirmDialog
+                  trigger={
+                    <Button 
+                      variant="outline" 
+                      size="sm"
+                    >
+                      <CheckCircle className="mr-2 size-4 text-emerald-600" /> Mark Completed
+                    </Button>
+                  }
+                  title="Complete Maintenance"
+                  description={`Are you sure you want to mark this maintenance log as completed? The vehicle (${record.vehicle?.registrationNumber}) will be marked as Available.`}
+                  confirmLabel="Complete"
+                  onConfirm={() => completeRecord(record.id)}
+                />
+              )}
             </DropdownMenuContent>
           </DropdownMenu>
         );
@@ -149,16 +149,6 @@ export default function MaintenancePage() {
       <MaintenanceFormSheet 
         isOpen={isFormOpen}
         onOpenChange={setIsFormOpen}
-      />
-
-      <ConfirmDialog
-        isOpen={isCompleteOpen}
-        onOpenChange={setIsCompleteOpen}
-        title="Complete Maintenance"
-        description={`Are you sure you want to mark this maintenance log as completed? The vehicle (\${selectedRecord?.vehicle?.registrationNumber}) will be marked as Available.`}
-        confirmText="Mark Completed"
-        onConfirm={executeComplete}
-        variant="default"
       />
     </div>
   );

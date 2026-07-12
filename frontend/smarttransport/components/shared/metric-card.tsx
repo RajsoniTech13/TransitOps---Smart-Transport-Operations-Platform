@@ -14,7 +14,7 @@ import { VARIANTS, TRANSITIONS } from '@/design-system/animations';
 
 interface MetricCardProps {
   label: string;
-  value: string;
+  value: string | React.ReactNode;
   icon: LucideIcon;
   /** Percentage change — positive = up, negative = down, undefined = no trend */
   trend?: number;

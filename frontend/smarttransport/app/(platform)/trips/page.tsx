@@ -29,7 +29,6 @@ export default function TripsPage() {
   
   const [isDispatchOpen, setIsDispatchOpen] = useState(false);
   const [isCompleteOpen, setIsCompleteOpen] = useState(false);
-  const [isCancelOpen, setIsCancelOpen] = useState(false);
   const [selectedTrip, setSelectedTrip] = useState<TripWithRelations | null>(null);
 
   useEffect(() => {
@@ -43,17 +42,6 @@ export default function TripsPage() {
   const handleComplete = (trip: TripWithRelations) => {
     setSelectedTrip(trip);
     setIsCompleteOpen(true);
-  };
-
-  const handleCancel = (trip: TripWithRelations) => {
-    setSelectedTrip(trip);
-    setIsCancelOpen(true);
-  };
-
-  const executeCancel = async () => {
-    if (selectedTrip) {
-      await cancelTrip(selectedTrip.id);
-    }
   };
 
   const columns: ColumnDef<TripWithRelations>[] = [
@@ -130,12 +118,21 @@ export default function TripsPage() {
               {!isCompleted && !isCancelled && can('delete', 'trips') && (
                 <>
                   <DropdownMenuSeparator />
-                  <DropdownMenuItem 
-                    className="text-destructive"
-                    onClick={() => handleCancel(trip)}
-                  >
-                    <XCircle className="mr-2 size-4" /> Cancel trip
-                  </DropdownMenuItem>
+                  <ConfirmDialog
+                    trigger={
+                      <DropdownMenuItem 
+                        className="text-destructive w-full cursor-pointer"
+                        onSelect={(e) => e.preventDefault()}
+                      >
+                        <XCircle className="mr-2 size-4" /> Cancel trip
+                      </DropdownMenuItem>
+                    }
+                    title="Cancel Trip"
+                    description="Are you sure you want to cancel this trip? The assigned vehicle and driver will be released. This action cannot be undone."
+                    confirmLabel="Cancel Trip"
+                    destructive
+                    onConfirm={() => cancelTrip(trip.id)}
+                  />
                 </>
               )}
             </DropdownMenuContent>
@@ -198,15 +195,6 @@ export default function TripsPage() {
         trip={selectedTrip}
       />
 
-      <ConfirmDialog
-        isOpen={isCancelOpen}
-        onOpenChange={setIsCancelOpen}
-        title="Cancel Trip"
-        description="Are you sure you want to cancel this trip? The assigned vehicle and driver will be released. This action cannot be undone."
-        confirmText="Yes, Cancel Trip"
-        onConfirm={executeCancel}
-        variant="destructive"
-      />
     </div>
   );
 }

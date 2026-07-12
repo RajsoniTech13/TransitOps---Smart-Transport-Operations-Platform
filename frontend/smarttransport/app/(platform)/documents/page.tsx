@@ -18,23 +18,10 @@ export default function DocumentsPage() {
   const { can } = usePermissions();
   
   const [isUploadOpen, setIsUploadOpen] = useState(false);
-  const [isDeleteOpen, setIsDeleteOpen] = useState(false);
-  const [selectedDoc, setSelectedDoc] = useState<DocumentWithEntity | null>(null);
 
   useEffect(() => {
     fetchDocuments();
   }, [fetchDocuments]);
-
-  const handleDelete = (doc: DocumentWithEntity) => {
-    setSelectedDoc(doc);
-    setIsDeleteOpen(true);
-  };
-
-  const executeDelete = async () => {
-    if (selectedDoc) {
-      await deleteDocument(selectedDoc.id);
-    }
-  };
 
   const columns: ColumnDef<DocumentWithEntity>[] = [
     {
@@ -122,15 +109,23 @@ export default function DocumentsPage() {
               </Button>
             </a>
             {can('delete', 'documents') && (
-              <Button 
-                variant="ghost" 
-                size="icon" 
-                className="text-destructive hover:text-destructive hover:bg-destructive/10"
-                title="Delete"
-                onClick={() => handleDelete(doc)}
-              >
-                <Trash className="size-4" />
-              </Button>
+              <ConfirmDialog
+                trigger={
+                  <Button 
+                    variant="ghost" 
+                    size="icon" 
+                    className="text-destructive hover:text-destructive hover:bg-destructive/10"
+                    title="Delete"
+                  >
+                    <Trash className="size-4" />
+                  </Button>
+                }
+                title="Delete Document"
+                description={`Are you sure you want to delete "\${doc.title}"? This action cannot be undone.`}
+                confirmLabel="Delete"
+                destructive
+                onConfirm={() => deleteDocument(doc.id)}
+              />
             )}
           </div>
         );
@@ -186,15 +181,6 @@ export default function DocumentsPage() {
         onOpenChange={setIsUploadOpen}
       />
 
-      <ConfirmDialog
-        isOpen={isDeleteOpen}
-        onOpenChange={setIsDeleteOpen}
-        title="Delete Document"
-        description={`Are you sure you want to delete "\${selectedDoc?.title}"? This action cannot be undone.`}
-        confirmText="Delete"
-        onConfirm={executeDelete}
-        variant="destructive"
-      />
     </div>
   );
 }
