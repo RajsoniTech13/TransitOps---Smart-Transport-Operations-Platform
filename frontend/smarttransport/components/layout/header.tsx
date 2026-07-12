@@ -8,7 +8,7 @@
 
 import { useState } from 'react';
 import { usePathname, useRouter } from 'next/navigation';
-import { useAuthStore } from '@/store/authStore';
+import { useAuthStore } from '@/store/auth.store';
 import { ThemeToggle } from './theme-toggle';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { Button } from '@/components/ui/button';
@@ -28,11 +28,9 @@ import { Breadcrumbs } from './breadcrumb';
 import { Sidebar } from './sidebar';
 import { USER_ROLES, type UserRole } from '@/constants/enums';
 import Link from 'next/link';
-import type { User as UserType } from '@/types';
 
 interface HeaderProps {
   role: UserRole;
-  user: UserType;
   userName: string;
   userEmail: string;
 }
@@ -45,7 +43,7 @@ export function Header({ role, userName, userEmail }: HeaderProps) {
 
   const handleLogout = () => {
     logout();
-    router.push('/login');
+    router.replace('/login');
   };
 
   return (
@@ -53,15 +51,14 @@ export function Header({ role, userName, userEmail }: HeaderProps) {
       <div className="flex items-center gap-4">
         {/* Mobile Menu Trigger */}
         <Sheet open={mobileMenuOpen} onOpenChange={setMobileMenuOpen}>
-          <SheetTrigger asChild>
-            <Button
-              variant="ghost"
-              size="icon"
-              className="mr-2 md:hidden"
+          <SheetTrigger>
+            <button
+              type="button"
+              className="inline-flex items-center justify-center rounded-md text-sm font-medium h-10 w-10 mr-2 md:hidden hover:bg-accent hover:text-accent-foreground"
               aria-label="Toggle Menu"
             >
               <Menu className="h-5 w-5" />
-            </Button>
+            </button>
           </SheetTrigger>
           <SheetContent side="left" className="p-0 w-72">
             <SheetTitle className="sr-only">Navigation Menu</SheetTitle>
@@ -90,16 +87,22 @@ export function Header({ role, userName, userEmail }: HeaderProps) {
 
         {/* User Profile Dropdown */}
         <DropdownMenu>
-          <DropdownMenuTrigger asChild>
-            <Button variant="ghost" className="relative h-10 w-10 rounded-full">
-              <Avatar className="h-10 w-10 border-2 border-primary/20">
-                <AvatarImage src={`https://ui-avatars.com/api/?name=${userName || 'User'}&background=10b981&color=fff`} alt={userName} />
-                <AvatarFallback className="bg-primary/10 text-primary font-medium">
-                  {userName?.substring(0, 2).toUpperCase() || 'U'}
-                </AvatarFallback>
-              </Avatar>
-            </Button>
-          </DropdownMenuTrigger>
+          <DropdownMenuTrigger
+            render={
+              <button
+                type="button"
+                aria-label="Open account menu"
+                className="relative flex h-10 w-10 items-center justify-center rounded-full hover:bg-muted transition-colors"
+              >
+                <Avatar className="h-10 w-10 border-2 border-primary/20">
+                  <AvatarImage src={`https://ui-avatars.com/api/?name=${userName || 'User'}&background=10b981&color=fff`} alt={userName} />
+                  <AvatarFallback className="bg-primary/10 text-primary font-medium">
+                    {userName?.substring(0, 2).toUpperCase() || 'U'}
+                  </AvatarFallback>
+                </Avatar>
+              </button>
+            }
+          />
           <DropdownMenuContent className="w-56" align="end">
             <DropdownMenuGroup>
               <DropdownMenuLabel className="font-normal">
@@ -112,37 +115,35 @@ export function Header({ role, userName, userEmail }: HeaderProps) {
             <DropdownMenuSeparator />
 
             {/* Demo Switch Role Panel */}
-            <DropdownMenuLabel className="font-normal text-xs text-muted-foreground flex items-center gap-1">
-              <Shield className="h-3 w-3" />
-              Demo Role Switcher
-            </DropdownMenuLabel>
-            {USER_ROLES.map((r) => (
-              <DropdownMenuItem
-                key={r}
-                className={role === r ? 'bg-primary/10 text-primary font-medium' : ''}
-                onClick={() => {
-                  switchRole(r);
-                  router.refresh();
-                }}
-              >
-                {r} {role === r && '(Current)'}
-              </DropdownMenuItem>
-            ))}
+            <DropdownMenuGroup>
+              <DropdownMenuLabel className="font-normal text-xs text-muted-foreground flex items-center gap-1">
+                <Shield className="h-3 w-3" />
+                Demo Role Switcher
+              </DropdownMenuLabel>
+              {USER_ROLES.map((r) => (
+                <DropdownMenuItem
+                  key={r}
+                  className={role === r ? 'bg-primary/10 text-primary font-medium' : ''}
+                  onClick={() => {
+                    switchRole(r);
+                    router.refresh();
+                  }}
+                >
+                  {r} {role === r && '(Current)'}
+                </DropdownMenuItem>
+              ))}
+            </DropdownMenuGroup>
             
             <DropdownMenuSeparator />
             
-            <DropdownMenuItem asChild>
-              <Link href="/profile" className="w-full cursor-pointer flex items-center">
-                <UserIcon className="mr-2 h-4 w-4" />
-                <span>My Profile</span>
-              </Link>
+            <DropdownMenuItem onClick={() => router.push('/profile')}>
+              <UserIcon className="mr-2 h-4 w-4" />
+              <span>My Profile</span>
             </DropdownMenuItem>
 
-            <DropdownMenuItem asChild>
-              <Link href="/profile" className="w-full cursor-pointer flex items-center">
-                <Settings className="mr-2 h-4 w-4" />
-                <span>Account Settings</span>
-              </Link>
+            <DropdownMenuItem onClick={() => router.push('/profile')}>
+              <Settings className="mr-2 h-4 w-4" />
+              <span>Account Settings</span>
             </DropdownMenuItem>
 
             <DropdownMenuSeparator />

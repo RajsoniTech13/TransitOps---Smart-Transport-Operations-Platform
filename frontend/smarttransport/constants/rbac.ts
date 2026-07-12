@@ -28,52 +28,41 @@ export type Action = 'view' | 'create' | 'update' | 'delete' | 'dispatch' | 'exp
  */
 const PERMISSION_MATRIX: Record<UserRole, Partial<Record<Resource, Action[]>>> = {
   'Fleet Manager': {
-    dashboard:   ['view'],
-    vehicles:    ['view', 'create', 'update', 'delete'],
-    drivers:     ['view', 'create', 'update', 'delete'],
-    trips:       ['view', 'create', 'update', 'delete', 'dispatch'],
-    maintenance: ['view', 'create', 'update', 'delete'],
-    fuel:        ['view', 'create', 'update', 'delete'],
-    expenses:    ['view', 'create', 'update', 'delete'],
-    analytics:   ['view', 'export'],
-    documents:   ['view', 'create', 'update', 'delete'],
-    settings:    ['view', 'update'],
-  },
-  'Driver': {
     dashboard: ['view'],
-    vehicles:  ['view'],
-    drivers:   ['view'],
-    trips:     ['view'],
+    vehicles: ['view', 'create', 'update', 'delete'],
+    drivers: ['view', 'create', 'update', 'delete'],
+    trips: ['view', 'create', 'update', 'delete', 'dispatch'],
+    maintenance: ['view', 'create', 'update', 'delete'],
+    fuel: ['view', 'create', 'update', 'delete'],
+    expenses: ['view', 'create', 'update', 'delete'],
+    analytics: ['view', 'export'],
+    documents: ['view', 'create', 'update', 'delete'],
+    settings: ['view', 'update'],
+  },
+  Driver: {
+    dashboard: ['view'],
+    vehicles: ['view'],
+    drivers: ['view'],
+    trips: ['view'],
     documents: ['view'],
-    settings:  ['view', 'update'],
+    settings: ['view', 'update'],
   },
   'Safety Officer': {
-    dashboard:   ['view'],
-<<<<<<< HEAD
-    vehicles:    ['view'],
-    drivers:     ['view'],
-    maintenance: ['view', 'create'],
-    fuel:        ['view'],
-    analytics:   ['view', 'export'],
-    documents:   ['view'],
-=======
-    drivers:     ['view', 'update'],
-    analytics:   ['view', 'export'],
-    documents:   ['view', 'create', 'update', 'delete'],
->>>>>>> c303fd5eb412d499f8faa94ef6d62133191734de
-    settings:    ['view', 'update'],
+    dashboard: ['view'],
+    drivers: ['view', 'update'],
+    maintenance: ['view'],
+    fuel: ['view'],
+    analytics: ['view', 'export'],
+    documents: ['view', 'create', 'update', 'delete'],
+    settings: ['view', 'update'],
   },
   'Financial Analyst': {
     dashboard: ['view'],
-<<<<<<< HEAD
-    vehicles:  ['view'],
-    drivers:   ['view'],
-=======
->>>>>>> c303fd5eb412d499f8faa94ef6d62133191734de
-    fuel:      ['view', 'create'],
-    expenses:  ['view', 'create', 'update', 'delete'],
+    vehicles: ['view'],
+    fuel: ['view', 'create'],
+    expenses: ['view', 'create', 'update', 'delete'],
     analytics: ['view', 'export'],
-    settings:  ['view', 'update'],
+    settings: ['view', 'update'],
   },
 };
 

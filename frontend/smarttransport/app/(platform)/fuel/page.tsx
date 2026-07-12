@@ -1,26 +1,22 @@
 'use client';
 
-import {  useEffect, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { useFuelStore } from '@/store/fuel.store';
 import { PageHeader, DataTable, EmptyState } from '@/components/shared';
 import { Button } from '@/components/ui/button';
-import { ShieldAlert, Plus, Fuel } from 'lucide-react';
+import { ShieldAlert, Plus } from 'lucide-react';
 import { type ColumnDef } from '@tanstack/react-table';
 import type { FuelLogWithRelations } from '@/features/fuel/services/fuel.service';
 import { FuelFormSheet } from '@/features/fuel/components/fuel-form-sheet';
 import { usePermissions } from '@/features/authentication/hooks/use-permissions';
 import { formatCurrency } from '@/lib/utils';
-<<<<<<< HEAD
-=======
 import { formatDate } from '@/lib/date';
->>>>>>> c303fd5eb412d499f8faa94ef6d62133191734de
 import { Badge } from '@/components/ui/badge';
 import Link from 'next/link';
 
 export default function FuelPage() {
   const { logs, fetchLogs } = useFuelStore();
   const { can } = usePermissions();
-  
   const [isFormOpen, setIsFormOpen] = useState(false);
 
   useEffect(() => {
@@ -48,9 +44,9 @@ export default function FuelPage() {
       cell: ({ row }) => {
         const trip = row.original.trip;
         if (!trip) return <span className="text-muted-foreground text-sm">None</span>;
-        
+
         return (
-          <Link href={`/trips/\${trip.id}`} className="hover:underline">
+          <Link href={`/trips/${trip.id}`} className="hover:underline">
             <Badge variant="outline">TRP-{trip.id}</Badge>
           </Link>
         );
@@ -64,21 +60,12 @@ export default function FuelPage() {
     {
       accessorKey: 'cost',
       header: 'Cost',
-<<<<<<< HEAD
-      cell: ({ row }) => <div>{formatCurrency(row.getValue('cost'))}</div>,
-    },
-    {
-      accessorKey: 'date',
-      header: 'Date logged',
-      cell: ({ row }) => <div>{new Date(row.getValue('date')).toLocaleString()}</div>,
-=======
       cell: ({ row }) => <div className="font-medium">{formatCurrency(row.getValue('cost'))}</div>,
     },
     {
       accessorKey: 'loggedDate',
       header: 'Date',
       cell: ({ row }) => <div>{formatDate(row.getValue('loggedDate'))}</div>,
->>>>>>> c303fd5eb412d499f8faa94ef6d62133191734de
     },
   ];
 
@@ -109,10 +96,10 @@ export default function FuelPage() {
       <DataTable
         columns={columns}
         data={logs}
-        searchKey="vehicle_id" // Since it's nested we'd normally want a custom accessor, but this will work for now
+        searchKey="vehicle_id"
       />
 
-      <FuelFormSheet 
+      <FuelFormSheet
         isOpen={isFormOpen}
         onOpenChange={setIsFormOpen}
       />
