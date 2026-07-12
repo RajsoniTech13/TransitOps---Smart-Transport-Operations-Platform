@@ -8,7 +8,7 @@ import type { Driver } from '@/types/database.types';
 import { PageHeader, StatusBadge, MetricCard } from '@/components/shared';
 import { Button } from '@/components/ui/button';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
-import { ArrowLeft, Edit, AlertCircle, ShieldAlert } from 'lucide-react';
+import { ArrowLeft, Edit, ShieldAlert, Activity, ShieldCheck, Phone, AlertCircle } from 'lucide-react';
 import { Loader2 } from 'lucide-react';
 import { usePermissions } from '@/features/authentication/hooks/use-permissions';
 import { DriverFormSheet } from '@/features/drivers/components/driver-form-sheet';
@@ -97,16 +97,19 @@ export default function DriverDetailPage() {
 
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
         <MetricCard
-          title="Status"
+          label="Status"
           value={<StatusBadge status={driver.status} />}
+          icon={Activity}
         />
         <MetricCard
-          title="Safety Score"
+          label="Safety Score"
           value={<SafetyScoreBadge score={driver.safetyScore} className="text-base px-3 py-1" />}
+          icon={ShieldCheck}
         />
         <MetricCard
-          title="Contact"
+          label="Contact"
           value={driver.contactNumber}
+          icon={Phone}
         />
       </div>
 

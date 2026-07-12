@@ -95,19 +95,19 @@ export default function TripsPage() {
 
         return (
           <DropdownMenu>
-            <DropdownMenuTrigger asChild>
+            <DropdownMenuTrigger render={
               <Button variant="ghost" className="h-8 w-8 p-0">
                 <span className="sr-only">Open menu</span>
                 <MoreHorizontal className="h-4 w-4" />
               </Button>
-            </DropdownMenuTrigger>
+            } />
             <DropdownMenuContent align="end">
               <DropdownMenuLabel>Actions</DropdownMenuLabel>
-              <DropdownMenuItem asChild>
+              <DropdownMenuItem render={
                 <Link href={`/trips/\${trip.id}`}>
                   <FileText className="mr-2 size-4" /> View details
                 </Link>
-              </DropdownMenuItem>
+              } />
               
               {isDispatched && can('update', 'trips') && (
                 <DropdownMenuItem onClick={() => handleComplete(trip)}>

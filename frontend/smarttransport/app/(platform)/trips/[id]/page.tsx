@@ -5,7 +5,7 @@ import { useParams, useRouter } from 'next/navigation';
 import { tripService, type TripWithRelations } from '@/features/trips/services/trip.service';
 import { PageHeader, StatusBadge, MetricCard } from '@/components/shared';
 import { Button } from '@/components/ui/button';
-import { ArrowLeft, MapPin, Navigation, Truck, User, Calendar, DollarSign, FileText, Banknote, Map, Weight, Fuel } from 'lucide-react';
+import { ArrowLeft, MapPin, Navigation, Truck, User, Calendar, DollarSign, FileText, Banknote, Map, Weight, Fuel, AlertCircle } from 'lucide-react';
 import { Loader2 } from 'lucide-react';
 import { usePermissions } from '@/features/authentication/hooks/use-permissions';
 import { formatCurrency } from '@/lib/utils';

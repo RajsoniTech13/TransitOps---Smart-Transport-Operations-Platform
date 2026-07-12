@@ -85,19 +85,19 @@ export default function VehiclesPage() {
         const vehicle = row.original;
         return (
           <DropdownMenu>
-            <DropdownMenuTrigger asChild>
+            <DropdownMenuTrigger render={
               <Button variant="ghost" className="h-8 w-8 p-0">
                 <span className="sr-only">Open menu</span>
                 <MoreHorizontal className="h-4 w-4" />
               </Button>
-            </DropdownMenuTrigger>
+            } />
             <DropdownMenuContent align="end">
               <DropdownMenuLabel>Actions</DropdownMenuLabel>
-              <DropdownMenuItem asChild>
+              <DropdownMenuItem render={
                 <Link href={`/vehicles/\${vehicle.id}`}>
                   <FileText className="mr-2 size-4" /> View details
                 </Link>
-              </DropdownMenuItem>
+              } />
               {can('update', 'vehicles') && (
                 <DropdownMenuItem onClick={() => handleEdit(vehicle)}>
                   <Edit className="mr-2 size-4" /> Edit vehicle

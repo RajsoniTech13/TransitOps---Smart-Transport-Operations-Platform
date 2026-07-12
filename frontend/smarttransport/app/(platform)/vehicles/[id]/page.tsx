@@ -8,7 +8,7 @@ import type { Vehicle } from '@/types/database.types';
 import { PageHeader, StatusBadge, MetricCard } from '@/components/shared';
 import { Button } from '@/components/ui/button';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
-import { ArrowLeft, Edit, AlertCircle } from 'lucide-react';
+import { ArrowLeft, Edit, AlertTriangle, Activity, Gauge, Weight, Banknote, AlertCircle } from 'lucide-react';
 import { formatCurrency } from '@/lib/utils';
 import { Loader2 } from 'lucide-react';
 import { usePermissions } from '@/features/authentication/hooks/use-permissions';
@@ -84,20 +84,24 @@ export default function VehicleDetailPage() {
 
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         <MetricCard
-          title="Status"
+          label="Status"
           value={<StatusBadge status={vehicle.status} />}
+          icon={Activity}
         />
         <MetricCard
-          title="Odometer"
+          label="Odometer"
           value={`\${vehicle.currentOdometer.toLocaleString()} km`}
+          icon={Gauge}
         />
         <MetricCard
-          title="Max Capacity"
+          label="Max Capacity"
           value={`\${vehicle.maxLoadCapacity.toLocaleString()} kg`}
+          icon={Weight}
         />
         <MetricCard
-          title="Acquisition Cost"
+          label="Acquisition Cost"
           value={formatCurrency(vehicle.acquisitionCost)}
+          icon={Banknote}
         />
       </div>
 
