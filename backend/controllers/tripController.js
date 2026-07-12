@@ -86,11 +86,14 @@ async function dispatchTrip(req, res, next) {
     await validateTripForDispatch(trip.vehicle_id, trip.driver_id, trip.cargo_weight);
 
     const result = await transaction(async (client) => {
-      // Update trip status
+      // Update trip status + capture start odometer from vehicle
       const q = (text, params) => client.query(text, params);
+      const vehRes = await q(`SELECT current_odometer FROM vehicles WHERE id = $1`, [trip.vehicle_id]);
+      const startOdometer = vehRes.rows[0]?.current_odometer ?? null;
+
       const tripRes = await q(
-        `UPDATE trips SET status = 'Dispatched', dispatched_at = NOW(), updated_at = NOW() WHERE id = $1 RETURNING *`,
-        [trip.id]
+        `UPDATE trips SET status = 'Dispatched', start_odometer = $2, dispatched_at = NOW(), updated_at = NOW() WHERE id = $1 RETURNING *`,
+        [trip.id, startOdometer]
       );
 
       // Update vehicle status to On Trip
@@ -133,7 +136,7 @@ async function completeTrip(req, res, next) {
       throw new AppError('end_odometer is required to complete a trip.', 400);
     }
 
-    const actualStart = start_odometer || trip.start_odometer;
+    const actualStart = start_odometer ?? trip.start_odometer ?? null;
     const result = await transaction(async (client) => {
       const q = (text, params) => client.query(text, params);
 
@@ -165,9 +168,6 @@ async function completeTrip(req, res, next) {
 
       // Auto-create fuel log if fuel_consumed provided
       if (fuel_consumed && fuel_consumed > 0) {
-        const vehicle = (await q(`SELECT current_odometer FROM vehicles WHERE id = $1`, [trip.vehicle_id])).rows[0];
-        const distance = end_odometer - (actualStart || vehicle?.current_odometer || 0);
-        // Estimate cost: assume average fuel price if not provided (optional)
         await q(
           `INSERT INTO fuel_logs (vehicle_id, trip_id, liters, cost, logged_date)
            VALUES ($1, $2, $3, 0, CURRENT_DATE)`,

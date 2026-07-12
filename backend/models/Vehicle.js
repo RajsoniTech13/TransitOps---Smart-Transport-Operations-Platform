@@ -77,7 +77,6 @@ class Vehicle {
   }
 
   static async updateStatus(id, status, client) {
-    const db = client || { query };
     const fn = client ? (text, params) => client.query(text, params) : query;
     return (await fn(
       `UPDATE vehicles SET status = $1, updated_at = NOW() WHERE id = $2 AND deleted_at IS NULL RETURNING *`,

@@ -184,7 +184,7 @@ async function getFleetSummary(req, res, next) {
     );
 
     const c = costRows.rows[0];
-    const v = rows.rows[0];
+    const v = rows[0];
     const totalOpCost = parseFloat((c.total_fuel_cost + c.total_maintenance_cost).toFixed(2));
     const fleetRoi = v.total_acquisition_cost > 0
       ? parseFloat(((c.total_revenue - totalOpCost) / v.total_acquisition_cost * 100).toFixed(2))
