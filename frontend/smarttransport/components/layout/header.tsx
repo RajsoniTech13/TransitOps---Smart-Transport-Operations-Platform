@@ -1,6 +1,5 @@
 'use client';
 
-<<<<<<< HEAD
 // ==============================================
 // TransitOps — Layout: Header
 // ==============================================
@@ -8,13 +7,11 @@
 // and user profile menu.
 
 import { useState } from 'react';
-import { Button } from '@/components/ui/button';
-=======
 import { usePathname, useRouter } from 'next/navigation';
 import { useAuthStore } from '@/store/authStore';
 import { ThemeToggle } from './theme-toggle';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
->>>>>>> c303fd5eb412d499f8faa94ef6d62133191734de
+import { Button } from '@/components/ui/button';
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -22,60 +19,41 @@ import {
   DropdownMenuLabel,
   DropdownMenuSeparator,
   DropdownMenuTrigger,
+  DropdownMenuGroup,
 } from '@/components/ui/dropdown-menu';
-<<<<<<< HEAD
 import { Sheet, SheetContent, SheetTrigger, SheetTitle } from '@/components/ui/sheet';
-import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
-import { Menu, Search, User as UserIcon, Shield } from 'lucide-react';
+import { Menu, Search, User as UserIcon, Shield, LogOut, Settings } from 'lucide-react';
 import { Input } from '@/components/ui/input';
 import { Breadcrumbs } from './breadcrumb';
-import { ThemeToggle } from './theme-toggle';
 import { Sidebar } from './sidebar';
 import { USER_ROLES, type UserRole } from '@/constants/enums';
-import { getInitials } from '@/lib/utils';
-import { useAuthStore } from '@/store/auth.store';
-import { useRouter } from 'next/navigation';
+import Link from 'next/link';
+import type { User as UserType } from '@/types';
 
 interface HeaderProps {
   role: UserRole;
+  user: UserType;
   userName: string;
   userEmail: string;
 }
 
 export function Header({ role, userName, userEmail }: HeaderProps) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const switchRole = useAuthStore((state) => state.switchRole);
-  const logout = useAuthStore((state) => state.logout);
-  const router = useRouter();
-=======
-import { Shield, LogOut, User as UserIcon } from 'lucide-react';
-import type { User as UserType, UserRole } from '@/types';
-import { USER_ROLES } from '@/constants/enums';
-
-interface HeaderProps {
-  role: UserRole;
-  user: UserType;
-}
-
-export function Header({ role, user }: HeaderProps) {
-  const pathname = usePathname();
   const router = useRouter();
   const logout = useAuthStore((state) => state.logout);
   const switchRole = useAuthStore((state) => state.switchRole);
->>>>>>> c303fd5eb412d499f8faa94ef6d62133191734de
 
   const handleLogout = () => {
     logout();
     router.push('/login');
   };
 
-<<<<<<< HEAD
   return (
     <header className="sticky top-0 z-40 flex h-16 w-full items-center justify-between border-b bg-background/95 px-4 backdrop-blur supports-[backdrop-filter]:bg-background/60 sm:px-6">
       <div className="flex items-center gap-4">
         {/* Mobile Menu Trigger */}
         <Sheet open={mobileMenuOpen} onOpenChange={setMobileMenuOpen}>
-          <SheetTrigger render={
+          <SheetTrigger asChild>
             <Button
               variant="ghost"
               size="icon"
@@ -84,7 +62,7 @@ export function Header({ role, user }: HeaderProps) {
             >
               <Menu className="h-5 w-5" />
             </Button>
-          } />
+          </SheetTrigger>
           <SheetContent side="left" className="p-0 w-72">
             <SheetTitle className="sr-only">Navigation Menu</SheetTitle>
             <Sidebar role={role} onNavigate={() => setMobileMenuOpen(false)} />
@@ -92,7 +70,9 @@ export function Header({ role, user }: HeaderProps) {
         </Sheet>
 
         {/* Breadcrumbs (Hidden on mobile) */}
-        <Breadcrumbs />
+        <div className="hidden md:block">
+          <Breadcrumbs />
+        </div>
       </div>
 
       <div className="flex items-center gap-4">
@@ -110,7 +90,7 @@ export function Header({ role, user }: HeaderProps) {
 
         {/* User Profile Dropdown */}
         <DropdownMenu>
-          <DropdownMenuTrigger render={
+          <DropdownMenuTrigger asChild>
             <Button variant="ghost" className="relative h-10 w-10 rounded-full">
               <Avatar className="h-10 w-10 border-2 border-primary/20">
                 <AvatarImage src={`https://ui-avatars.com/api/?name=${userName || 'User'}&background=10b981&color=fff`} alt={userName} />
@@ -119,84 +99,16 @@ export function Header({ role, user }: HeaderProps) {
                 </AvatarFallback>
               </Avatar>
             </Button>
-          } />
+          </DropdownMenuTrigger>
           <DropdownMenuContent className="w-56" align="end">
-            <DropdownMenuLabel className="font-normal">
-              <div className="flex flex-col space-y-1">
-                <p className="text-sm font-medium leading-none">{userName}</p>
-                <p className="text-xs leading-none text-muted-foreground">
-                  {userEmail}
-                </p>
-              </div>
-            </DropdownMenuLabel>
-            <DropdownMenuSeparator />
-            
-            {/* Demo Role Switcher */}
-            <DropdownMenuLabel className="font-normal text-xs text-muted-foreground flex items-center gap-1">
-              <Shield className="size-3" />
-              Demo Role Switcher
-            </DropdownMenuLabel>
-            {USER_ROLES.map((r) => (
-              <DropdownMenuItem
-                key={r}
-                className={role === r ? 'bg-primary/10 text-primary font-medium' : ''}
-                onClick={() => switchRole(r)}
-=======
-  // Generate simple dynamic breadcrumb title
-  const getBreadcrumbTitle = () => {
-    const segments = pathname.split('/').filter(Boolean);
-    if (segments.length === 0) return 'Dashboard';
-    
-    const lastSegment = segments[segments.length - 1];
-    
-    // Capitalize and format
-    const title = lastSegment
-      .replace(/-/g, ' ')
-      .replace(/\b\w/g, (char) => char.toUpperCase());
-
-    return title;
-  };
-
-  const userName = user?.name || 'User';
-  const userEmail = user?.email || '';
-
-  return (
-    <header className="flex h-16 w-full items-center justify-between border-b border-border bg-card px-6">
-      {/* Breadcrumb Title */}
-      <div className="flex items-center gap-2">
-        <h2 className="text-lg font-semibold tracking-tight text-foreground">
-          {getBreadcrumbTitle()}
-        </h2>
-      </div>
-
-      {/* Header Actions */}
-      <div className="flex items-center gap-4">
-        <ThemeToggle />
-
-        {/* User Dropdown Profile Menu */}
-        <DropdownMenu>
-          <DropdownMenuTrigger
-            render={
-              <button className="relative h-9 w-9 rounded-full overflow-hidden outline-none ring-offset-background transition-all hover:opacity-90 focus-visible:ring-2 focus-visible:ring-ring">
-                <Avatar className="h-9 w-9">
-                  <AvatarImage
-                    src={`https://ui-avatars.com/api/?name=${encodeURIComponent(userName)}&background=10b981&color=fff`}
-                    alt={userName}
-                  />
-                  <AvatarFallback className="bg-primary/10 text-primary font-medium text-xs">
-                    {userName.substring(0, 2).toUpperCase()}
-                  </AvatarFallback>
-                </Avatar>
-              </button>
-            }
-          />
-          <DropdownMenuContent className="w-56" align="end">
-            <DropdownMenuLabel className="font-normal">
-              <div className="flex flex-col space-y-1">
-                <p className="text-sm font-medium leading-none text-foreground">{userName}</p>
-                <p className="text-xs leading-none text-muted-foreground">{userEmail}</p>
-              </div>
-            </DropdownMenuLabel>
+            <DropdownMenuGroup>
+              <DropdownMenuLabel className="font-normal">
+                <div className="flex flex-col space-y-1">
+                  <p className="text-sm font-medium leading-none text-foreground">{userName}</p>
+                  <p className="text-xs leading-none text-muted-foreground">{userEmail}</p>
+                </div>
+              </DropdownMenuLabel>
+            </DropdownMenuGroup>
             <DropdownMenuSeparator />
 
             {/* Demo Switch Role Panel */}
@@ -204,7 +116,7 @@ export function Header({ role, user }: HeaderProps) {
               <Shield className="h-3 w-3" />
               Demo Role Switcher
             </DropdownMenuLabel>
-            {(['Fleet Manager', 'Driver', 'Safety Officer', 'Financial Analyst'] as UserRole[]).map((r) => (
+            {USER_ROLES.map((r) => (
               <DropdownMenuItem
                 key={r}
                 className={role === r ? 'bg-primary/10 text-primary font-medium' : ''}
@@ -212,32 +124,35 @@ export function Header({ role, user }: HeaderProps) {
                   switchRole(r);
                   router.refresh();
                 }}
->>>>>>> c303fd5eb412d499f8faa94ef6d62133191734de
               >
                 {r} {role === r && '(Current)'}
               </DropdownMenuItem>
             ))}
-<<<<<<< HEAD
             
             <DropdownMenuSeparator />
             
-            <DropdownMenuItem>
-              <UserIcon className="mr-2 size-4 text-muted-foreground" />
-              <span>Profile Settings</span>
+            <DropdownMenuItem asChild>
+              <Link href="/profile" className="w-full cursor-pointer flex items-center">
+                <UserIcon className="mr-2 h-4 w-4" />
+                <span>My Profile</span>
+              </Link>
             </DropdownMenuItem>
-            <DropdownMenuSeparator />
-            <DropdownMenuItem
-              className="text-destructive focus:bg-destructive focus:text-destructive-foreground"
-              onClick={handleLogout}
-            >
-              Sign out
-=======
+
+            <DropdownMenuItem asChild>
+              <Link href="/profile" className="w-full cursor-pointer flex items-center">
+                <Settings className="mr-2 h-4 w-4" />
+                <span>Account Settings</span>
+              </Link>
+            </DropdownMenuItem>
 
             <DropdownMenuSeparator />
-            <DropdownMenuItem onClick={handleLogout} className="text-destructive focus:bg-destructive focus:text-destructive-foreground">
+            
+            <DropdownMenuItem
+              className="text-destructive focus:bg-destructive focus:text-destructive-foreground cursor-pointer"
+              onClick={handleLogout}
+            >
               <LogOut className="mr-2 h-4 w-4" />
-              <span>Log out</span>
->>>>>>> c303fd5eb412d499f8faa94ef6d62133191734de
+              <span>Sign out</span>
             </DropdownMenuItem>
           </DropdownMenuContent>
         </DropdownMenu>

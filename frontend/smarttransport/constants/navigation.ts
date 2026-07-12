@@ -15,11 +15,13 @@ import {
   Settings,
 } from 'lucide-react';
 import type { NavItem } from '@/types/navigation.types';
+import type { UserRole } from '@/types';
 
-export const NAVIGATION: NavItem[] = [
+// Enforce strict roles mapped exactly to Odoo problem statement
+export const NAVIGATION: (NavItem & { roles: UserRole[] })[] = [
   {
     label: 'Dashboard',
-    href: '/',
+    href: '/dashboard',
     icon: LayoutDashboard,
     roles: ['Fleet Manager', 'Driver', 'Safety Officer', 'Financial Analyst'],
   },
@@ -27,17 +29,13 @@ export const NAVIGATION: NavItem[] = [
     label: 'Vehicles',
     href: '/vehicles',
     icon: Truck,
-<<<<<<< HEAD
-    roles: ['Fleet Manager', 'Safety Officer', 'Financial Analyst', 'Driver'],
-=======
-    roles: ['Fleet Manager'],
->>>>>>> c303fd5eb412d499f8faa94ef6d62133191734de
+    roles: ['Fleet Manager', 'Driver', 'Financial Analyst'],
   },
   {
     label: 'Drivers',
     href: '/drivers',
     icon: Users,
-    roles: ['Fleet Manager', 'Safety Officer'],
+    roles: ['Fleet Manager', 'Driver', 'Safety Officer'],
   },
   {
     label: 'Trips',
@@ -49,24 +47,16 @@ export const NAVIGATION: NavItem[] = [
     label: 'Maintenance',
     href: '/maintenance',
     icon: Wrench,
-<<<<<<< HEAD
-    roles: ['Fleet Manager', 'Safety Officer'],
-=======
-    roles: ['Fleet Manager'],
->>>>>>> c303fd5eb412d499f8faa94ef6d62133191734de
+    roles: ['Fleet Manager', 'Financial Analyst'],
   },
   {
     label: 'Fuel',
     href: '/fuel',
     icon: Fuel,
-<<<<<<< HEAD
-    roles: ['Fleet Manager', 'Financial Analyst', 'Safety Officer'],
-=======
     roles: ['Fleet Manager', 'Financial Analyst'],
->>>>>>> c303fd5eb412d499f8faa94ef6d62133191734de
   },
   {
-    label: 'Expenses',
+    label: 'Fuel & Expenses',
     href: '/expenses',
     icon: Receipt,
     roles: ['Fleet Manager', 'Financial Analyst'],
@@ -75,17 +65,17 @@ export const NAVIGATION: NavItem[] = [
     label: 'Analytics',
     href: '/analytics',
     icon: BarChart3,
-    roles: ['Fleet Manager', 'Safety Officer', 'Financial Analyst'],
+    roles: ['Fleet Manager', 'Financial Analyst'],
   },
   {
     label: 'Documents',
     href: '/documents',
     icon: FileText,
-    roles: ['Fleet Manager', 'Safety Officer', 'Driver'],
+    roles: ['Fleet Manager', 'Safety Officer'],
   },
 ];
 
-export const SETTINGS_NAV: NavItem = {
+export const SETTINGS_NAV: NavItem & { roles: UserRole[] } = {
   label: 'Settings',
   href: '/settings',
   icon: Settings,

@@ -1,126 +1,177 @@
 'use client';
 
-import {  useEffect, useState } from 'react';
-import { useExpenseStore } from '@/store/expense.store';
-import { PageHeader, DataTable, EmptyState } from '@/components/shared';
+import { useEffect, useState, useMemo } from 'react';
+import { apiService } from '@/services/api';
+import { useAuthStore } from '@/store/authStore';
+import type { FuelLog, Expense, Vehicle } from '@/types';
+import { getFuelColumns } from '@/components/expenses/fuel-columns';
+import { getExpenseColumns } from '@/components/expenses/expense-columns';
+import { FuelFormSheet } from '@/components/expenses/fuel-form-sheet';
+import { ExpenseFormSheet } from '@/components/expenses/expense-form-sheet';
+import { DataTable as FuelDataTable } from '@/components/vehicles/data-table'; // We can reuse the DataTable wrapper
+import { DataTable as ExpenseDataTable } from '@/components/maintenance/data-table'; // Reuse the text-search DataTable wrapper
 import { Button } from '@/components/ui/button';
-import { ShieldAlert, Plus, Receipt } from 'lucide-react';
-import { type ColumnDef } from '@tanstack/react-table';
-import type { ExpenseWithVehicle } from '@/features/expenses/services/expense.service';
-import { ExpenseFormSheet } from '@/features/expenses/components/expense-form-sheet';
-import { usePermissions } from '@/features/authentication/hooks/use-permissions';
-import { formatCurrency } from '@/lib/utils';
-<<<<<<< HEAD
-=======
-import { formatDate } from '@/lib/date';
->>>>>>> c303fd5eb412d499f8faa94ef6d62133191734de
-import { Badge } from '@/components/ui/badge';
+import { EmptyState } from '@/components/shared/empty-state';
+import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
+import { Plus, Loader2, ShieldAlert } from 'lucide-react';
+import { toast } from 'sonner';
 
 export default function ExpensesPage() {
-  const { expenses, fetchExpenses } = useExpenseStore();
-  const { can } = usePermissions();
+  const { user } = useAuthStore();
   
-  const [isFormOpen, setIsFormOpen] = useState(false);
+  // Data States
+  const [fuelLogs, setFuelLogs] = useState<FuelLog[]>([]);
+  const [expenses, setExpenses] = useState<Expense[]>([]);
+  const [vehicles, setVehicles] = useState<Vehicle[]>([]);
+  const [isLoading, setIsLoading] = useState(true);
+
+  // Forms State
+  const [isFuelOpen, setIsFuelOpen] = useState(false);
+  const [isExpenseOpen, setIsExpenseOpen] = useState(false);
+
+  // RBAC: Restricted from Driver
+  const hasAccess = user?.role !== 'Driver';
+
+  const loadData = async () => {
+    if (!hasAccess) return;
+    setIsLoading(true);
+    try {
+      const [fuelData, expensesData, vehiclesData] = await Promise.all([
+        apiService.getFuelLogs(),
+        apiService.getExpenses(),
+        apiService.getVehicles(),
+      ]);
+      setFuelLogs(fuelData);
+      setExpenses(expensesData);
+      setVehicles(vehiclesData);
+    } catch (err) {
+      toast.error('Failed to load financial records', {
+        description: (err as Error).message,
+      });
+    } finally {
+      setIsLoading(false);
+    }
+  };
 
   useEffect(() => {
-    fetchExpenses();
-  }, [fetchExpenses]);
+    loadData();
+  }, [hasAccess]);
 
-  const columns: ColumnDef<ExpenseWithVehicle>[] = [
-    {
-      accessorKey: 'id',
-      header: 'ID',
-      cell: ({ row }) => <div className="font-mono text-xs">EXP-{row.getValue('id')}</div>,
-    },
-    {
-      accessorKey: 'category',
-      header: 'Category',
-      cell: ({ row }) => <Badge variant="secondary">{row.getValue('category')}</Badge>,
-      filterFn: (row, id, value) => value.includes(row.getValue(id)),
-    },
-    {
-      id: 'vehicle',
-      header: 'Vehicle',
-      cell: ({ row }) => (
-        <div className="font-medium">
-          {row.original.vehicle?.registrationNumber || '—'}
-        </div>
-      ),
-    },
-    {
-      accessorKey: 'description',
-      header: 'Description',
-      cell: ({ row }) => <div className="max-w-[250px] truncate">{row.getValue('description')}</div>,
-    },
-    {
-<<<<<<< HEAD
-      accessorKey: 'amount',
-      header: 'Amount',
-      cell: ({ row }) => <div className="font-medium">{formatCurrency(row.getValue('amount'))}</div>,
-    },
-    {
-      accessorKey: 'date',
-      header: 'Date',
-      cell: ({ row }) => <div>{new Date(row.getValue('date')).toLocaleDateString()}</div>,
-=======
-      accessorKey: 'cost',
-      header: 'Amount',
-      cell: ({ row }) => <div className="font-medium">{formatCurrency(row.getValue('cost'))}</div>,
-    },
-    {
-      accessorKey: 'loggedDate',
-      header: 'Date',
-      cell: ({ row }) => <div>{formatDate(row.getValue('loggedDate'))}</div>,
->>>>>>> c303fd5eb412d499f8faa94ef6d62133191734de
-    },
-  ];
+  const handleCreateFuelLog = async (data: Omit<FuelLog, 'id'>) => {
+    try {
+      await apiService.createFuelLog(data);
+      toast.success('Fuel Logged Successfully', {
+        description: 'Fuel logs added and vehicle mileages recalculated.',
+      });
+      loadData();
+    } catch (err) {
+      toast.error('Logging Failed', {
+        description: (err as Error).message,
+      });
+      throw err;
+    }
+  };
 
-  if (!can('view', 'expenses')) {
+  const handleCreateExpense = async (data: Omit<Expense, 'id'>) => {
+    try {
+      await apiService.createExpense(data);
+      toast.success('Expense Logged Successfully', {
+        description: 'Operational invoice logged and mapped to financial ledgers.',
+      });
+      loadData();
+    } catch (err) {
+      toast.error('Logging Failed', {
+        description: (err as Error).message,
+      });
+      throw err;
+    }
+  };
+
+  const fuelColumns = useMemo(() => getFuelColumns(vehicles), [vehicles]);
+  const expenseColumns = useMemo(() => getExpenseColumns(), []);
+
+  if (!hasAccess) {
     return (
-      <EmptyState
-        title="Access Denied"
-        description="You do not have permission to view expenses."
-        icon={ShieldAlert}
-      />
+      <div className="flex h-[calc(100vh-12rem)] w-full items-center justify-center">
+        <EmptyState
+          icon={ShieldAlert}
+          title="Access Restricted"
+          description={`Your role (${user?.role}) does not have permission to view Financial Logs.`}
+        />
+      </div>
     );
   }
 
   return (
-    <div className="space-y-6 pb-8">
-      <PageHeader
-        title="Expenses"
-        description="Track operational and miscellaneous expenses."
-        actions={
-          can('create', 'expenses') ? (
-            <Button onClick={() => setIsFormOpen(true)}>
-              <Plus className="mr-2 size-4" /> Log Expense
-            </Button>
-          ) : undefined
-        }
+    <div className="space-y-6">
+      <div className="flex items-center justify-between border-b border-border pb-5">
+        <div>
+          <h1 className="text-2xl font-bold tracking-tight text-foreground">Financial Ledger</h1>
+          <p className="text-sm text-muted-foreground font-normal">
+            Audit fuel bills, toll charges, road taxes, and direct transport invoices.
+          </p>
+        </div>
+      </div>
+
+      {isLoading ? (
+        <div className="flex h-48 items-center justify-center">
+          <Loader2 className="h-8 w-8 animate-spin text-primary" />
+        </div>
+      ) : (
+        <Tabs defaultValue="fuel" className="space-y-4">
+          <div className="flex items-center justify-between">
+            <TabsList>
+              <TabsTrigger value="fuel">Fuel Consumption Logs</TabsTrigger>
+              <TabsTrigger value="expenses">Other Operational Expenses</TabsTrigger>
+            </TabsList>
+
+            <TabsContent value="fuel" className="mt-0">
+              <Button onClick={() => setIsFuelOpen(true)} size="sm">
+                <Plus className="mr-2 h-4 w-4" />
+                Log Fuel Entry
+              </Button>
+            </TabsContent>
+
+            <TabsContent value="expenses" className="mt-0">
+              <Button onClick={() => setIsExpenseOpen(true)} size="sm">
+                <Plus className="mr-2 h-4 w-4" />
+                Log Expense Entry
+              </Button>
+            </TabsContent>
+          </div>
+
+          <TabsContent value="fuel" className="border-none p-0 mt-0">
+            <FuelDataTable
+              columns={fuelColumns}
+              data={fuelLogs}
+              searchPlaceholder="Filter fuel entries by vehicle registration plate..."
+            />
+          </TabsContent>
+
+          <TabsContent value="expenses" className="border-none p-0 mt-0">
+            <ExpenseDataTable
+              columns={expenseColumns}
+              data={expenses}
+              searchPlaceholder="Filter expense entries by description details..."
+              searchKey="description"
+            />
+          </TabsContent>
+        </Tabs>
+      )}
+
+      {/* Fuel form sheet */}
+      <FuelFormSheet
+        isOpen={isFuelOpen}
+        onOpenChange={setIsFuelOpen}
+        onSubmit={handleCreateFuelLog}
+        vehicles={vehicles}
       />
 
-      <DataTable
-        columns={columns}
-        data={expenses}
-        searchKey="description"
-        filters={[
-          {
-            column: 'category',
-            title: 'Category',
-            options: [
-              { label: 'Tolls', value: 'Tolls' },
-              { label: 'Parking', value: 'Parking' },
-              { label: 'Fines', value: 'Fines' },
-              { label: 'Supplies', value: 'Supplies' },
-              { label: 'Other', value: 'Other' },
-            ],
-          },
-        ]}
-      />
-
-      <ExpenseFormSheet 
-        isOpen={isFormOpen}
-        onOpenChange={setIsFormOpen}
+      {/* Expense form sheet */}
+      <ExpenseFormSheet
+        isOpen={isExpenseOpen}
+        onOpenChange={setIsExpenseOpen}
+        onSubmit={handleCreateExpense}
       />
     </div>
   );

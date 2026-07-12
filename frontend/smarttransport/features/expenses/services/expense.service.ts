@@ -9,7 +9,7 @@ import { vehicleService } from '@/features/vehicles/services/vehicle.service';
 
 import type { ExpenseType } from '@/constants/enums';
 
-let expenses: Expense[] = MOCK_EXPENSES.map(e => ({
+const expenses: Expense[] = MOCK_EXPENSES.map(e => ({
   ...e,
   expenseType: e.expenseType as ExpenseType,
 }));

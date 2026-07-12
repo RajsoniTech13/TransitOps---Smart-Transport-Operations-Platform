@@ -1,201 +1,193 @@
 'use client';
 
-import {  useState, useEffect } from 'react';
-import { useDriverStore } from '@/store/driver.store';
-import { PageHeader, DataTable, EmptyState, StatusBadge } from '@/components/shared';
+import { useEffect, useState, useMemo } from 'react';
+import { apiService } from '@/services/api';
+import { useAuthStore } from '@/store/authStore';
+import type { Driver } from '@/types';
+import { DataTable } from '@/components/drivers/data-table';
+import { getColumns } from '@/components/drivers/columns';
+import { DriverFormSheet } from '@/components/drivers/driver-form-sheet';
 import { Button } from '@/components/ui/button';
-import { ShieldAlert, Plus, Edit, Trash, FileText, AlertTriangle } from 'lucide-react';
-import { type ColumnDef } from '@tanstack/react-table';
-import type { Driver } from '@/types/database.types';
-import { DriverFormSheet } from '@/features/drivers/components/driver-form-sheet';
-import { SafetyScoreBadge } from '@/features/drivers/components/safety-score-badge';
-import { usePermissions } from '@/features/authentication/hooks/use-permissions';
+import { EmptyState } from '@/components/shared/empty-state';
+import { Plus, Loader2, ShieldAlert } from 'lucide-react';
+import { toast } from 'sonner';
 import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuItem,
-  DropdownMenuLabel,
-  DropdownMenuSeparator,
-  DropdownMenuTrigger,
-} from '@/components/ui/dropdown-menu';
-import { MoreHorizontal } from 'lucide-react';
-import Link from 'next/link';
-import { isBefore, addDays } from 'date-fns';
-import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip';
+  AlertDialog,
+  AlertDialogAction,
+  AlertDialogCancel,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogTitle,
+} from '@/components/ui/alert-dialog';
 
 export default function DriversPage() {
-  const { drivers, isLoading, fetchDrivers } = useDriverStore();
-  const { can } = usePermissions();
+  const { user } = useAuthStore();
+  const [drivers, setDrivers] = useState<Driver[]>([]);
+  const [isLoading, setIsLoading] = useState(true);
+
+  // Sheet States
   const [isFormOpen, setIsFormOpen] = useState(false);
-  const [selectedDriver, setSelectedDriver] = useState<Driver | null>(null);
+  const [activeDriver, setActiveDriver] = useState<Driver | null>(null);
+
+  // Delete States
+  const [driverToDelete, setDriverToDelete] = useState<Driver | null>(null);
+  const [isDeleteOpen, setIsDeleteOpen] = useState(false);
+
+  // RBAC Access Restriction: Hide page from Financial Analyst
+  const hasAccess = user?.role !== 'Financial Analyst';
+
+  const fetchDrivers = async () => {
+    if (!hasAccess) return;
+    setIsLoading(true);
+    try {
+      const data = await apiService.getDrivers();
+      setDrivers(data);
+    } catch (err) {
+      toast.error('Failed to load drivers', {
+        description: (err as Error).message,
+      });
+    } finally {
+      setIsLoading(false);
+    }
+  };
 
   useEffect(() => {
     fetchDrivers();
-  }, [fetchDrivers]);
+  }, [hasAccess]);
 
-  const handleEdit = (driver: Driver) => {
-    setSelectedDriver(driver);
-    setIsFormOpen(true);
-  };
+  const columns = useMemo(() => {
+    return getColumns(
+      (driver) => {
+        setActiveDriver(driver);
+        setIsFormOpen(true);
+      },
+      (driver) => {
+        setDriverToDelete(driver);
+        setIsDeleteOpen(true);
+      },
+      user?.role || 'Driver'
+    );
+  }, [user]);
 
-  const handleCreate = () => {
-    setSelectedDriver(null);
-    setIsFormOpen(true);
-  };
-
-  const columns: ColumnDef<Driver>[] = [
-    {
-      accessorKey: 'name',
-      header: 'Name',
-      cell: ({ row }) => <div className="font-medium">{row.getValue('name')}</div>,
-    },
-    {
-      accessorKey: 'licenseNumber',
-      header: 'License #',
-    },
-    {
-      accessorKey: 'licenseCategory',
-      header: 'Category',
-      filterFn: (row, id, value) => {
-        return value.includes(row.getValue(id));
-      },
-    },
-    {
-      accessorKey: 'licenseExpiryDate',
-      header: 'License Expiry',
-      cell: ({ row }) => {
-        const expiryDate = new Date(row.getValue('licenseExpiryDate'));
-        const isExpiringSoon = isBefore(expiryDate, addDays(new Date(), 30));
-        
-        return (
-          <div className="flex items-center gap-2">
-            <span>{expiryDate.toLocaleDateString()}</span>
-            {isExpiringSoon && (
-              <Tooltip>
-                <TooltipTrigger>
-                  <AlertTriangle className="size-4 text-destructive" />
-                </TooltipTrigger>
-                <TooltipContent>
-                  <p>License expiring within 30 days!</p>
-                </TooltipContent>
-              </Tooltip>
-            )}
-          </div>
-        );
-      },
-    },
-    {
-      accessorKey: 'contactNumber',
-      header: 'Contact',
-    },
-    {
-      accessorKey: 'safetyScore',
-      header: 'Safety Score',
-      cell: ({ row }) => <SafetyScoreBadge score={row.getValue('safetyScore')} />,
-    },
-    {
-      accessorKey: 'status',
-      header: 'Status',
-      cell: ({ row }) => <StatusBadge status={row.getValue('status')} />,
-      filterFn: (row, id, value) => {
-        return value.includes(row.getValue(id));
-      },
-    },
-    {
-      id: 'actions',
-      cell: ({ row }) => {
-        const driver = row.original;
-        return (
-          <DropdownMenu>
-            <DropdownMenuTrigger render={
-              <Button variant="ghost" className="h-8 w-8 p-0">
-                <span className="sr-only">Open menu</span>
-                <MoreHorizontal className="h-4 w-4" />
-              </Button>
-            } />
-            <DropdownMenuContent align="end">
-              <DropdownMenuLabel>Actions</DropdownMenuLabel>
-              <DropdownMenuItem render={
-                <Link href={`/drivers/\${driver.id}`}>
-                  <FileText className="mr-2 size-4" /> View details
-                </Link>
-              } />
-              {can('update', 'drivers') && (
-                <DropdownMenuItem onClick={() => handleEdit(driver)}>
-                  <Edit className="mr-2 size-4" /> Edit driver
-                </DropdownMenuItem>
-              )}
-              {can('delete', 'drivers') && (
-                <>
-                  <DropdownMenuSeparator />
-                  <DropdownMenuItem className="text-destructive">
-                    <Trash className="mr-2 size-4" /> Delete driver
-                  </DropdownMenuItem>
-                </>
-              )}
-            </DropdownMenuContent>
-          </DropdownMenu>
-        );
-      },
-    },
-  ];
-
-  if (!can('view', 'drivers')) {
+  if (!hasAccess) {
     return (
-      <EmptyState
-        title="Access Denied"
-        description="You do not have permission to view drivers."
-        icon={ShieldAlert}
-      />
+      <div className="flex h-[calc(100vh-12rem)] w-full items-center justify-center">
+        <EmptyState
+          icon={ShieldAlert}
+          title="Access Restricted"
+          description={`Your role (${user?.role}) does not have permission to view Driver Management.`}
+        />
+      </div>
     );
   }
 
+  const handleCreateOrUpdate = async (data: Omit<Driver, 'id'>) => {
+    try {
+      if (activeDriver) {
+        await apiService.updateDriver(activeDriver.id, data);
+        toast.success('Driver Updated', {
+          description: `${data.name}'s record has been updated successfully.`,
+        });
+      } else {
+        await apiService.createDriver(data);
+        toast.success('Driver Registered', {
+          description: `${data.name} has been added as a certified driver.`,
+        });
+      }
+      fetchDrivers();
+    } catch (err) {
+      toast.error('Mutation Failed', {
+        description: (err as Error).message,
+      });
+      throw err;
+    }
+  };
+
+  const handleDeleteConfirm = async () => {
+    if (!driverToDelete) return;
+    try {
+      await apiService.deleteDriver(driverToDelete.id);
+      toast.success('Driver Record Deleted', {
+        description: `${driverToDelete.name} has been removed from the registry.`,
+      });
+      fetchDrivers();
+    } catch (err) {
+      toast.error('Delete Failed', {
+        description: (err as Error).message,
+      });
+    } finally {
+      setIsDeleteOpen(false);
+      setDriverToDelete(null);
+    }
+  };
+
+  const isDriverRole = user?.role === 'Driver';
+
   return (
-    <div className="space-y-6 pb-8">
-      <PageHeader
-        title="Drivers"
-        description="Manage your fleet drivers and their licenses."
-        actions={
-          can('create', 'drivers') ? (
-            <Button onClick={handleCreate}>
-              <Plus className="mr-2 size-4" /> Add Driver
-            </Button>
-          ) : undefined
-        }
-      />
+    <div className="space-y-6">
+      <div className="flex items-center justify-between border-b border-border pb-5">
+        <div>
+          <h1 className="text-2xl font-bold tracking-tight text-foreground">Driver Management</h1>
+          <p className="text-sm text-muted-foreground">Monitor safety scores, license expirations, and work status.</p>
+        </div>
+        {!isDriverRole && (
+          <Button
+            onClick={() => {
+              setActiveDriver(null);
+              setIsFormOpen(true);
+            }}
+            size="sm"
+          >
+            <Plus className="mr-2 h-4 w-4" />
+            Add Driver
+          </Button>
+        )}
+      </div>
 
-      <DataTable
-        columns={columns}
-        data={drivers}
-        searchKey="name"
-        filters={[
-          {
-            column: 'status',
-            title: 'Status',
-            options: [
-              { label: 'Available', value: 'Available' },
-              { label: 'On Trip', value: 'On Trip' },
-              { label: 'Off Duty', value: 'Off Duty' },
-              { label: 'Suspended', value: 'Suspended' },
-            ],
-          },
-          {
-            column: 'licenseCategory',
-            title: 'License',
-            options: [
-              { label: 'Class A', value: 'Class A' },
-              { label: 'Class B', value: 'Class B' },
-              { label: 'Class C', value: 'Class C' },
-            ],
-          },
-        ]}
-      />
+      {isLoading ? (
+        <div className="flex h-48 items-center justify-center">
+          <Loader2 className="h-8 w-8 animate-spin text-primary" />
+        </div>
+      ) : (
+        <DataTable
+          columns={columns}
+          data={drivers}
+          searchPlaceholder="Search drivers by name..."
+        />
+      )}
 
-      <DriverFormSheet 
+      {/* Driver Form FormSheet */}
+      <DriverFormSheet
         isOpen={isFormOpen}
         onOpenChange={setIsFormOpen}
-        driver={selectedDriver}
+        onSubmit={handleCreateOrUpdate}
+        initialData={activeDriver}
       />
+
+      {/* Delete Confirmation Alert */}
+      <AlertDialog open={isDeleteOpen} onOpenChange={setIsDeleteOpen}>
+        <AlertDialogContent>
+          <AlertDialogHeader>
+            <AlertDialogTitle>Are you absolutely sure?</AlertDialogTitle>
+            <AlertDialogDescription>
+              This action cannot be undone. This will permanently delete driver{' '}
+              <span className="font-semibold text-foreground">{driverToDelete?.name}</span>{' '}
+              and remove their license, contact details, and logs from the system.
+            </AlertDialogDescription>
+          </AlertDialogHeader>
+          <AlertDialogFooter>
+            <AlertDialogCancel onClick={() => setDriverToDelete(null)}>Cancel</AlertDialogCancel>
+            <AlertDialogAction
+              className="bg-destructive text-destructive-foreground hover:bg-destructive/90"
+              onClick={handleDeleteConfirm}
+            >
+              Delete
+            </AlertDialogAction>
+          </AlertDialogFooter>
+        </AlertDialogContent>
+      </AlertDialog>
     </div>
   );
 }

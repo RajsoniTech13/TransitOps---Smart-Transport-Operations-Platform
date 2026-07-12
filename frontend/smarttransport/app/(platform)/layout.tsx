@@ -16,11 +16,12 @@ export default function DashboardLayout({
 'use client';
 
 import { useEffect, useState } from 'react';
-import { useRouter } from 'next/navigation';
+import { usePathname, useRouter } from 'next/navigation';
 import { useAuthStore } from '@/store/authStore';
 import { Sidebar } from '@/components/layout/sidebar';
 import { Header } from '@/components/layout/header';
 import { Loader2 } from 'lucide-react';
+import { NAVIGATION } from '@/constants/navigation';
 
 export default function PlatformLayout({
   children,
@@ -28,6 +29,7 @@ export default function PlatformLayout({
   children: React.ReactNode;
 }) {
   const router = useRouter();
+  const pathname = usePathname();
   const { isAuthenticated, user } = useAuthStore();
   const [mounted, setMounted] = useState(false);
 
@@ -36,10 +38,26 @@ export default function PlatformLayout({
   }, []);
 
   useEffect(() => {
-    if (mounted && !isAuthenticated) {
-      router.push('/login');
+    if (mounted) {
+      if (!isAuthenticated || !user) {
+        router.push('/login');
+        return;
+      }
+
+      // Check URL-level RBAC authorization
+      const baseRoute = '/' + pathname.split('/')[1]; // e.g., '/analytics' from '/analytics/export'
+      
+      // Allow unrestricted platform routes like profile
+      if (baseRoute === '/profile' || baseRoute === '/') return;
+
+      const navItem = NAVIGATION.find((item) => item.href === baseRoute);
+      
+      // If route exists in navigation but user's role is not allowed, block access
+      if (navItem && !navItem.roles.includes(user.role)) {
+        router.push('/dashboard');
+      }
     }
-  }, [mounted, isAuthenticated, router]);
+  }, [mounted, isAuthenticated, user, pathname, router]);
 
   // Show loading skeleton/spinner while checking auth
   if (!mounted || !isAuthenticated || !user) {

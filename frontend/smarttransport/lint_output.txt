@@ -1,0 +1,726 @@
+
+> smarttransport@0.1.0 lint
+> eslint
+
+
+/Users/raj.v.soni/GITHUB/TransitOps---Smart-Transport-Operations-Platform/frontend/smarttransport/app/(platform)/analytics/page.tsx
+  9:29  warning  'BarChart3' is defined but never used  @typescript-eslint/no-unused-vars
+
+/Users/raj.v.soni/GITHUB/TransitOps---Smart-Transport-Operations-Platform/frontend/smarttransport/app/(platform)/dashboard/page.tsx
+  15:3   warning  'AlertTriangle' is defined but never used      @typescript-eslint/no-unused-vars
+  17:10  warning  'formatCurrency' is defined but never used     @typescript-eslint/no-unused-vars
+  58:10  warning  'expenses' is assigned a value but never used  @typescript-eslint/no-unused-vars
+
+/Users/raj.v.soni/GITHUB/TransitOps---Smart-Transport-Operations-Platform/frontend/smarttransport/app/(platform)/documents/page.tsx
+  42:5  error  Error: Calling setState synchronously within an effect can trigger cascading renders
+
+Effects are intended to synchronize state between React and external systems such as manually updating the DOM, state management libraries, or other platform APIs. In general, the body of an effect should do one or both of the following:
+* Update external systems with the latest state from React.
+* Subscribe for updates from some external system, calling setState in a callback function when external state changes.
+
+Calling setState synchronously within an effect body causes cascading renders that can hurt performance, and is not recommended. (https://react.dev/learn/you-might-not-need-an-effect).
+
+/Users/raj.v.soni/GITHUB/TransitOps---Smart-Transport-Operations-Platform/frontend/smarttransport/app/(platform)/documents/page.tsx:42:5
+  40 |
+  41 |   useEffect(() => {
+> 42 |     loadData();
+     |     ^^^^^^^^ Avoid calling setState() directly within an effect
+  43 |   }, []);
+  44 |
+  45 |   const handleRegisterDocument = async (  react-hooks/set-state-in-effect
+
+/Users/raj.v.soni/GITHUB/TransitOps---Smart-Transport-Operations-Platform/frontend/smarttransport/app/(platform)/drivers/[id]/page.tsx
+   5:10  warning  'useDriverStore' is defined but never used                       @typescript-eslint/no-unused-vars
+  93:50  error    `'` can be escaped with `&apos;`, `&lsquo;`, `&#39;`, `&rsquo;`  react/no-unescaped-entities
+
+/Users/raj.v.soni/GITHUB/TransitOps---Smart-Transport-Operations-Platform/frontend/smarttransport/app/(platform)/drivers/page.tsx
+   57:5   error    Error: Calling setState synchronously within an effect can trigger cascading renders
+
+Effects are intended to synchronize state between React and external systems such as manually updating the DOM, state management libraries, or other platform APIs. In general, the body of an effect should do one or both of the following:
+* Update external systems with the latest state from React.
+* Subscribe for updates from some external system, calling setState in a callback function when external state changes.
+
+Calling setState synchronously within an effect body causes cascading renders that can hurt performance, and is not recommended. (https://react.dev/learn/you-might-not-need-an-effect).
+
+/Users/raj.v.soni/GITHUB/TransitOps---Smart-Transport-Operations-Platform/frontend/smarttransport/app/(platform)/drivers/page.tsx:57:5
+  55 |
+  56 |   useEffect(() => {
+> 57 |     fetchDrivers();
+     |     ^^^^^^^^^^^^ Avoid calling setState() directly within an effect
+  58 |   }, [hasAccess]);
+  59 |
+  60 |   if (!hasAccess) {  react-hooks/set-state-in-effect
+   58:6   warning  React Hook useEffect has a missing dependency: 'fetchDrivers'. Either include it or remove the dependency array                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                react-hooks/exhaustive-deps
+  112:19  error    React Hook "useMemo" is called conditionally. React Hooks must be called in the exact same order in every component render                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     react-hooks/rules-of-hooks
+
+/Users/raj.v.soni/GITHUB/TransitOps---Smart-Transport-Operations-Platform/frontend/smarttransport/app/(platform)/expenses/page.tsx
+  57:5  error    Error: Calling setState synchronously within an effect can trigger cascading renders
+
+Effects are intended to synchronize state between React and external systems such as manually updating the DOM, state management libraries, or other platform APIs. In general, the body of an effect should do one or both of the following:
+* Update external systems with the latest state from React.
+* Subscribe for updates from some external system, calling setState in a callback function when external state changes.
+
+Calling setState synchronously within an effect body causes cascading renders that can hurt performance, and is not recommended. (https://react.dev/learn/you-might-not-need-an-effect).
+
+/Users/raj.v.soni/GITHUB/TransitOps---Smart-Transport-Operations-Platform/frontend/smarttransport/app/(platform)/expenses/page.tsx:57:5
+  55 |
+  56 |   useEffect(() => {
+> 57 |     loadData();
+     |     ^^^^^^^^ Avoid calling setState() directly within an effect
+  58 |   }, [hasAccess]);
+  59 |
+  60 |   const handleCreateFuelLog = async (data: Omit<FuelLog, 'id'>) => {  react-hooks/set-state-in-effect
+  58:6  warning  React Hook useEffect has a missing dependency: 'loadData'. Either include it or remove the dependency array                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              react-hooks/exhaustive-deps
+
+/Users/raj.v.soni/GITHUB/TransitOps---Smart-Transport-Operations-Platform/frontend/smarttransport/app/(platform)/fuel/page.tsx
+  7:29  warning  'Fuel' is defined but never used  @typescript-eslint/no-unused-vars
+
+/Users/raj.v.soni/GITHUB/TransitOps---Smart-Transport-Operations-Platform/frontend/smarttransport/app/(platform)/layout.tsx
+  22:5  error  Error: Calling setState synchronously within an effect can trigger cascading renders
+
+Effects are intended to synchronize state between React and external systems such as manually updating the DOM, state management libraries, or other platform APIs. In general, the body of an effect should do one or both of the following:
+* Update external systems with the latest state from React.
+* Subscribe for updates from some external system, calling setState in a callback function when external state changes.
+
+Calling setState synchronously within an effect body causes cascading renders that can hurt performance, and is not recommended. (https://react.dev/learn/you-might-not-need-an-effect).
+
+/Users/raj.v.soni/GITHUB/TransitOps---Smart-Transport-Operations-Platform/frontend/smarttransport/app/(platform)/layout.tsx:22:5
+  20 |
+  21 |   useEffect(() => {
+> 22 |     setMounted(true);
+     |     ^^^^^^^^^^ Avoid calling setState() directly within an effect
+  23 |   }, []);
+  24 |
+  25 |   useEffect(() => {  react-hooks/set-state-in-effect
+
+/Users/raj.v.soni/GITHUB/TransitOps---Smart-Transport-Operations-Platform/frontend/smarttransport/app/(platform)/maintenance/page.tsx
+  43:5  error  Error: Calling setState synchronously within an effect can trigger cascading renders
+
+Effects are intended to synchronize state between React and external systems such as manually updating the DOM, state management libraries, or other platform APIs. In general, the body of an effect should do one or both of the following:
+* Update external systems with the latest state from React.
+* Subscribe for updates from some external system, calling setState in a callback function when external state changes.
+
+Calling setState synchronously within an effect body causes cascading renders that can hurt performance, and is not recommended. (https://react.dev/learn/you-might-not-need-an-effect).
+
+/Users/raj.v.soni/GITHUB/TransitOps---Smart-Transport-Operations-Platform/frontend/smarttransport/app/(platform)/maintenance/page.tsx:43:5
+  41 |
+  42 |   useEffect(() => {
+> 43 |     loadData();
+     |     ^^^^^^^^ Avoid calling setState() directly within an effect
+  44 |   }, []);
+  45 |
+  46 |   const handleCreateOrUpdate = async (data: Omit<MaintenanceLog, 'id'>) => {  react-hooks/set-state-in-effect
+
+/Users/raj.v.soni/GITHUB/TransitOps---Smart-Transport-Operations-Platform/frontend/smarttransport/app/(platform)/page.tsx
+  14:5  error  Error: Calling setState synchronously within an effect can trigger cascading renders
+
+Effects are intended to synchronize state between React and external systems such as manually updating the DOM, state management libraries, or other platform APIs. In general, the body of an effect should do one or both of the following:
+* Update external systems with the latest state from React.
+* Subscribe for updates from some external system, calling setState in a callback function when external state changes.
+
+Calling setState synchronously within an effect body causes cascading renders that can hurt performance, and is not recommended. (https://react.dev/learn/you-might-not-need-an-effect).
+
+/Users/raj.v.soni/GITHUB/TransitOps---Smart-Transport-Operations-Platform/frontend/smarttransport/app/(platform)/page.tsx:14:5
+  12 |
+  13 |   useEffect(() => {
+> 14 |     setMounted(true);
+     |     ^^^^^^^^^^ Avoid calling setState() directly within an effect
+  15 |   }, []);
+  16 |
+  17 |   useEffect(() => {  react-hooks/set-state-in-effect
+
+/Users/raj.v.soni/GITHUB/TransitOps---Smart-Transport-Operations-Platform/frontend/smarttransport/app/(platform)/profile/page.tsx
+  84:14  warning  'error' is defined but never used  @typescript-eslint/no-unused-vars
+
+/Users/raj.v.soni/GITHUB/TransitOps---Smart-Transport-Operations-Platform/frontend/smarttransport/app/(platform)/trips/[id]/page.tsx
+  8:41  warning  'Truck' is defined but never used       @typescript-eslint/no-unused-vars
+  8:48  warning  'User' is defined but never used        @typescript-eslint/no-unused-vars
+  8:54  warning  'Calendar' is defined but never used    @typescript-eslint/no-unused-vars
+  8:64  warning  'DollarSign' is defined but never used  @typescript-eslint/no-unused-vars
+  8:76  warning  'FileText' is defined but never used    @typescript-eslint/no-unused-vars
+
+/Users/raj.v.soni/GITHUB/TransitOps---Smart-Transport-Operations-Platform/frontend/smarttransport/app/(platform)/trips/page.tsx
+   66:5  error    Error: Calling setState synchronously within an effect can trigger cascading renders
+
+Effects are intended to synchronize state between React and external systems such as manually updating the DOM, state management libraries, or other platform APIs. In general, the body of an effect should do one or both of the following:
+* Update external systems with the latest state from React.
+* Subscribe for updates from some external system, calling setState in a callback function when external state changes.
+
+Calling setState synchronously within an effect body causes cascading renders that can hurt performance, and is not recommended. (https://react.dev/learn/you-might-not-need-an-effect).
+
+/Users/raj.v.soni/GITHUB/TransitOps---Smart-Transport-Operations-Platform/frontend/smarttransport/app/(platform)/trips/page.tsx:66:5
+  64 |
+  65 |   useEffect(() => {
+> 66 |     loadData();
+     |     ^^^^^^^^ Avoid calling setState() directly within an effect
+  67 |   }, []);
+  68 |
+  69 |   const handleDispatchNewTrip = async (data: Omit<Trip, 'id' | 'status'>) => {  react-hooks/set-state-in-effect
+  153:6  warning  React Hook useMemo has a missing dependency: 'handleDispatchDraft'. Either include it or remove the dependency array                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   react-hooks/exhaustive-deps
+
+/Users/raj.v.soni/GITHUB/TransitOps---Smart-Transport-Operations-Platform/frontend/smarttransport/app/(platform)/vehicles/[id]/page.tsx
+   5:10  warning  'useVehicleStore' is defined but never used  @typescript-eslint/no-unused-vars
+  11:27  warning  'AlertTriangle' is defined but never used    @typescript-eslint/no-unused-vars
+
+/Users/raj.v.soni/GITHUB/TransitOps---Smart-Transport-Operations-Platform/frontend/smarttransport/app/(platform)/vehicles/page.tsx
+  52:5  error  Error: Calling setState synchronously within an effect can trigger cascading renders
+
+Effects are intended to synchronize state between React and external systems such as manually updating the DOM, state management libraries, or other platform APIs. In general, the body of an effect should do one or both of the following:
+* Update external systems with the latest state from React.
+* Subscribe for updates from some external system, calling setState in a callback function when external state changes.
+
+Calling setState synchronously within an effect body causes cascading renders that can hurt performance, and is not recommended. (https://react.dev/learn/you-might-not-need-an-effect).
+
+/Users/raj.v.soni/GITHUB/TransitOps---Smart-Transport-Operations-Platform/frontend/smarttransport/app/(platform)/vehicles/page.tsx:52:5
+  50 |
+  51 |   useEffect(() => {
+> 52 |     fetchVehicles();
+     |     ^^^^^^^^^^^^^ Avoid calling setState() directly within an effect
+  53 |   }, []);
+  54 |
+  55 |   const handleCreateOrUpdate = async (data: Omit<Vehicle, 'id'>) => {  react-hooks/set-state-in-effect
+
+/Users/raj.v.soni/GITHUB/TransitOps---Smart-Transport-Operations-Platform/frontend/smarttransport/components/dashboard/financial-chart.tsx
+  69:38  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  69:49  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+/Users/raj.v.soni/GITHUB/TransitOps---Smart-Transport-Operations-Platform/frontend/smarttransport/components/dashboard/fleet-status-chart.tsx
+  72:38  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+/Users/raj.v.soni/GITHUB/TransitOps---Smart-Transport-Operations-Platform/frontend/smarttransport/components/documents/columns.tsx
+  7:25  warning  'CheckCircle' is defined but never used  @typescript-eslint/no-unused-vars
+
+/Users/raj.v.soni/GITHUB/TransitOps---Smart-Transport-Operations-Platform/frontend/smarttransport/components/documents/upload-dialog.tsx
+   76:44  error    Unexpected any. Specify a different type                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               @typescript-eslint/no-explicit-any
+   85:21  warning  Compilation Skipped: Use of incompatible library
+
+This API returns functions which cannot be memoized without leading to stale UI. To prevent this, by default React Compiler will skip memoizing this component/hook. However, you may see issues if values from this API are passed to other components/hooks that are memoized.
+
+/Users/raj.v.soni/GITHUB/TransitOps---Smart-Transport-Operations-Platform/frontend/smarttransport/components/documents/upload-dialog.tsx:85:21
+  83 |   });
+  84 |
+> 85 |   const typeValue = watch('type');
+     |                     ^^^^^ React Hook Form's `useForm()` API returns a `watch()` function which cannot be memoized safely.
+  86 |   const vehicleIdValue = watch('vehicleId');
+  87 |
+  88 |   // Suggest only active vehicles  react-hooks/incompatible-library
+  129:14  warning  'err' is defined but never used                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        @typescript-eslint/no-unused-vars
+  161:43  error    Unexpected any. Specify a different type                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               @typescript-eslint/no-explicit-any
+
+/Users/raj.v.soni/GITHUB/TransitOps---Smart-Transport-Operations-Platform/frontend/smarttransport/components/drivers/columns.tsx
+  7:25  warning  'ShieldAlert' is defined but never used  @typescript-eslint/no-unused-vars
+
+/Users/raj.v.soni/GITHUB/TransitOps---Smart-Transport-Operations-Platform/frontend/smarttransport/components/drivers/data-table.tsx
+  45:17  warning  Compilation Skipped: Use of incompatible library
+
+This API returns functions which cannot be memoized without leading to stale UI. To prevent this, by default React Compiler will skip memoizing this component/hook. However, you may see issues if values from this API are passed to other components/hooks that are memoized.
+
+/Users/raj.v.soni/GITHUB/TransitOps---Smart-Transport-Operations-Platform/frontend/smarttransport/components/drivers/data-table.tsx:45:17
+  43 |   const [columnFilters, setColumnFilters] = useState<ColumnFiltersState>([]);
+  44 |
+> 45 |   const table = useReactTable({
+     |                 ^^^^^^^^^^^^^ TanStack Table's `useReactTable()` API returns functions that cannot be memoized safely
+  46 |     data,
+  47 |     columns,
+  48 |     getCoreRowModel: getCoreRowModel(),  react-hooks/incompatible-library
+
+/Users/raj.v.soni/GITHUB/TransitOps---Smart-Transport-Operations-Platform/frontend/smarttransport/components/drivers/driver-form-sheet.tsx
+   63:44  error    Unexpected any. Specify a different type                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   @typescript-eslint/no-explicit-any
+   75:23  warning  Compilation Skipped: Use of incompatible library
+
+This API returns functions which cannot be memoized without leading to stale UI. To prevent this, by default React Compiler will skip memoizing this component/hook. However, you may see issues if values from this API are passed to other components/hooks that are memoized.
+
+/Users/raj.v.soni/GITHUB/TransitOps---Smart-Transport-Operations-Platform/frontend/smarttransport/components/drivers/driver-form-sheet.tsx:75:23
+  73 |   });
+  74 |
+> 75 |   const statusValue = watch('status');
+     |                       ^^^^^ React Hook Form's `useForm()` API returns a `watch()` function which cannot be memoized safely.
+  76 |
+  77 |   useEffect(() => {
+  78 |     if (initialData) {  react-hooks/incompatible-library
+  106:14  warning  'error' is defined but never used                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          @typescript-eslint/no-unused-vars
+  194:47  error    Unexpected any. Specify a different type                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   @typescript-eslint/no-explicit-any
+
+/Users/raj.v.soni/GITHUB/TransitOps---Smart-Transport-Operations-Platform/frontend/smarttransport/components/expenses/expense-form-sheet.tsx
+   59:45  error    Unexpected any. Specify a different type                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      @typescript-eslint/no-explicit-any
+   69:25  warning  Compilation Skipped: Use of incompatible library
+
+This API returns functions which cannot be memoized without leading to stale UI. To prevent this, by default React Compiler will skip memoizing this component/hook. However, you may see issues if values from this API are passed to other components/hooks that are memoized.
+
+/Users/raj.v.soni/GITHUB/TransitOps---Smart-Transport-Operations-Platform/frontend/smarttransport/components/expenses/expense-form-sheet.tsx:69:25
+  67 |   });
+  68 |
+> 69 |   const categoryValue = watch('category');
+     |                         ^^^^^ React Hook Form's `useForm()` API returns a `watch()` function which cannot be memoized safely.
+  70 |
+  71 |   useEffect(() => {
+  72 |     if (isOpen) {  react-hooks/incompatible-library
+   88:14  warning  'err' is defined but never used                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               @typescript-eslint/no-unused-vars
+  116:51  error    Unexpected any. Specify a different type                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      @typescript-eslint/no-explicit-any
+
+/Users/raj.v.soni/GITHUB/TransitOps---Smart-Transport-Operations-Platform/frontend/smarttransport/components/expenses/fuel-form-sheet.tsx
+   69:42  error    Unexpected any. Specify a different type                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        @typescript-eslint/no-explicit-any
+   79:26  warning  Compilation Skipped: Use of incompatible library
+
+This API returns functions which cannot be memoized without leading to stale UI. To prevent this, by default React Compiler will skip memoizing this component/hook. However, you may see issues if values from this API are passed to other components/hooks that are memoized.
+
+/Users/raj.v.soni/GITHUB/TransitOps---Smart-Transport-Operations-Platform/frontend/smarttransport/components/expenses/fuel-form-sheet.tsx:79:26
+  77 |   });
+  78 |
+> 79 |   const vehicleIdValue = watch('vehicleId');
+     |                          ^^^^^ React Hook Form's `useForm()` API returns a `watch()` function which cannot be memoized safely.
+  80 |
+  81 |   // Filter out retired vehicles for refueling
+  82 |   const activeVehicles = useMemo(() => {  react-hooks/incompatible-library
+  100:6   warning  React Hook useEffect has a missing dependency: 'selectedVehicle?.odometer'. Either include it or remove the dependency array                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    react-hooks/exhaustive-deps
+  114:14  warning  'err' is defined but never used                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 @typescript-eslint/no-unused-vars
+
+/Users/raj.v.soni/GITHUB/TransitOps---Smart-Transport-Operations-Platform/frontend/smarttransport/components/layout/breadcrumb.tsx
+  42:5  error  Error: Cannot reassign variable after render completes
+
+Reassigning `currentPath` after render has completed can cause inconsistent behavior on subsequent renders. Consider using state instead.
+
+/Users/raj.v.soni/GITHUB/TransitOps---Smart-Transport-Operations-Platform/frontend/smarttransport/components/layout/breadcrumb.tsx:42:5
+  40 |   let currentPath = '';
+  41 |   const breadcrumbs = segments.map((segment, index) => {
+> 42 |     currentPath += `/${segment}`;
+     |     ^^^^^^^^^^^ Cannot reassign `currentPath` after render completes
+  43 |     const isLast = index === segments.length - 1;
+  44 |
+  45 |     // Try to find a matching label from our navigation constants  react-hooks/immutability
+
+/Users/raj.v.soni/GITHUB/TransitOps---Smart-Transport-Operations-Platform/frontend/smarttransport/components/layout/header.tsx
+  16:10  warning  'Shield' is defined but never used               @typescript-eslint/no-unused-vars
+  18:10  warning  'USER_ROLES' is defined but never used           @typescript-eslint/no-unused-vars
+  26:26  warning  'role' is defined but never used                 @typescript-eslint/no-unused-vars
+  30:9   warning  'switchRole' is assigned a value but never used  @typescript-eslint/no-unused-vars
+
+/Users/raj.v.soni/GITHUB/TransitOps---Smart-Transport-Operations-Platform/frontend/smarttransport/components/layout/theme-toggle.tsx
+  17:5  error  Error: Calling setState synchronously within an effect can trigger cascading renders
+
+Effects are intended to synchronize state between React and external systems such as manually updating the DOM, state management libraries, or other platform APIs. In general, the body of an effect should do one or both of the following:
+* Update external systems with the latest state from React.
+* Subscribe for updates from some external system, calling setState in a callback function when external state changes.
+
+Calling setState synchronously within an effect body causes cascading renders that can hurt performance, and is not recommended. (https://react.dev/learn/you-might-not-need-an-effect).
+
+/Users/raj.v.soni/GITHUB/TransitOps---Smart-Transport-Operations-Platform/frontend/smarttransport/components/layout/theme-toggle.tsx:17:5
+  15 |
+  16 |   useEffect(() => {
+> 17 |     setMounted(true);
+     |     ^^^^^^^^^^ Avoid calling setState() directly within an effect
+  18 |   }, []);
+  19 |
+  20 |   if (!mounted) {  react-hooks/set-state-in-effect
+
+/Users/raj.v.soni/GITHUB/TransitOps---Smart-Transport-Operations-Platform/frontend/smarttransport/components/maintenance/data-table.tsx
+  45:17  warning  Compilation Skipped: Use of incompatible library
+
+This API returns functions which cannot be memoized without leading to stale UI. To prevent this, by default React Compiler will skip memoizing this component/hook. However, you may see issues if values from this API are passed to other components/hooks that are memoized.
+
+/Users/raj.v.soni/GITHUB/TransitOps---Smart-Transport-Operations-Platform/frontend/smarttransport/components/maintenance/data-table.tsx:45:17
+  43 |   const [columnFilters, setColumnFilters] = useState<ColumnFiltersState>([]);
+  44 |
+> 45 |   const table = useReactTable({
+     |                 ^^^^^^^^^^^^^ TanStack Table's `useReactTable()` API returns functions that cannot be memoized safely
+  46 |     data,
+  47 |     columns,
+  48 |     getCoreRowModel: getCoreRowModel(),  react-hooks/incompatible-library
+
+/Users/raj.v.soni/GITHUB/TransitOps---Smart-Transport-Operations-Platform/frontend/smarttransport/components/maintenance/maintenance-form-sheet.tsx
+   80:49  error    Unexpected any. Specify a different type                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    @typescript-eslint/no-explicit-any
+   91:26  warning  Compilation Skipped: Use of incompatible library
+
+This API returns functions which cannot be memoized without leading to stale UI. To prevent this, by default React Compiler will skip memoizing this component/hook. However, you may see issues if values from this API are passed to other components/hooks that are memoized.
+
+/Users/raj.v.soni/GITHUB/TransitOps---Smart-Transport-Operations-Platform/frontend/smarttransport/components/maintenance/maintenance-form-sheet.tsx:91:26
+  89 |   });
+  90 |
+> 91 |   const vehicleIdValue = watch('vehicleId');
+     |                          ^^^^^ React Hook Form's `useForm()` API returns a `watch()` function which cannot be memoized safely.
+  92 |   const statusValue = watch('status');
+  93 |   const typeValue = watch('type');
+  94 |  react-hooks/incompatible-library
+  131:14  warning  'error' is defined but never used                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           @typescript-eslint/no-unused-vars
+  219:47  error    Unexpected any. Specify a different type                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    @typescript-eslint/no-explicit-any
+  240:49  error    Unexpected any. Specify a different type                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    @typescript-eslint/no-explicit-any
+
+/Users/raj.v.soni/GITHUB/TransitOps---Smart-Transport-Operations-Platform/frontend/smarttransport/components/shared/data-table/data-table.tsx
+  90:17  warning  Compilation Skipped: Use of incompatible library
+
+This API returns functions which cannot be memoized without leading to stale UI. To prevent this, by default React Compiler will skip memoizing this component/hook. However, you may see issues if values from this API are passed to other components/hooks that are memoized.
+
+/Users/raj.v.soni/GITHUB/TransitOps---Smart-Transport-Operations-Platform/frontend/smarttransport/components/shared/data-table/data-table.tsx:90:17
+  88 |   const [columnVisibility, setColumnVisibility] = useState<VisibilityState>({});
+  89 |
+> 90 |   const table = useReactTable({
+     |                 ^^^^^^^^^^^^^ TanStack Table's `useReactTable()` API returns functions that cannot be memoized safely
+  91 |     data,
+  92 |     columns,
+  93 |     state: {  react-hooks/incompatible-library
+
+/Users/raj.v.soni/GITHUB/TransitOps---Smart-Transport-Operations-Platform/frontend/smarttransport/components/shared/metric-card.tsx
+  63:18  error  Error: Cannot create components during render
+
+Components created during render will reset their state each time they are created. Declare components outside of render.
+
+/Users/raj.v.soni/GITHUB/TransitOps---Smart-Transport-Operations-Platform/frontend/smarttransport/components/shared/metric-card.tsx:63:18
+  61 |             {trend !== undefined && TrendIcon && (
+  62 |               <div className={cn('flex items-center gap-1 text-xs font-medium', getTrendColor(trend))}>
+> 63 |                 <TrendIcon className="size-3.5" />
+     |                  ^^^^^^^^^ This component is created during render
+  64 |                 <span>{Math.abs(trend)}%</span>
+  65 |                 {description && (
+  66 |                   <span className="text-muted-foreground">{description}</span>
+
+/Users/raj.v.soni/GITHUB/TransitOps---Smart-Transport-Operations-Platform/frontend/smarttransport/components/shared/metric-card.tsx:46:43
+  44 |   className,
+  45 | }: MetricCardProps) {
+> 46 |   const TrendIcon = trend !== undefined ? getTrendIcon(trend) : null;
+     |                                           ^^^^^^^^^^^^^^^^^^^ The component is created during render here
+  47 |
+  48 |   return (
+  49 |     <motion.div  react-hooks/static-components
+
+/Users/raj.v.soni/GITHUB/TransitOps---Smart-Transport-Operations-Platform/frontend/smarttransport/components/trips/columns.tsx
+    6:10  warning  'Button' is defined but never used        @typescript-eslint/no-unused-vars
+  105:53  error    Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+/Users/raj.v.soni/GITHUB/TransitOps---Smart-Transport-Operations-Platform/frontend/smarttransport/components/trips/complete-trip-dialog.tsx
+  33:3   warning  'trip' is defined but never used          @typescript-eslint/no-unused-vars
+  59:46  error    Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  80:14  warning  'err' is defined but never used           @typescript-eslint/no-unused-vars
+
+/Users/raj.v.soni/GITHUB/TransitOps---Smart-Transport-Operations-Platform/frontend/smarttransport/components/trips/data-table.tsx
+  45:17  warning  Compilation Skipped: Use of incompatible library
+
+This API returns functions which cannot be memoized without leading to stale UI. To prevent this, by default React Compiler will skip memoizing this component/hook. However, you may see issues if values from this API are passed to other components/hooks that are memoized.
+
+/Users/raj.v.soni/GITHUB/TransitOps---Smart-Transport-Operations-Platform/frontend/smarttransport/components/trips/data-table.tsx:45:17
+  43 |   const [columnFilters, setColumnFilters] = useState<ColumnFiltersState>([]);
+  44 |
+> 45 |   const table = useReactTable({
+     |                 ^^^^^^^^^^^^^ TanStack Table's `useReactTable()` API returns functions that cannot be memoized safely
+  46 |     data,
+  47 |     columns,
+  48 |     getCoreRowModel: getCoreRowModel(),  react-hooks/incompatible-library
+
+/Users/raj.v.soni/GITHUB/TransitOps---Smart-Transport-Operations-Platform/frontend/smarttransport/components/trips/dispatch-form-sheet.tsx
+    7:32  warning  'Trip' is defined but never used                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       @typescript-eslint/no-unused-vars
+   75:46  error    Unexpected any. Specify a different type                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               @typescript-eslint/no-explicit-any
+   87:28  warning  Compilation Skipped: Use of incompatible library
+
+This API returns functions which cannot be memoized without leading to stale UI. To prevent this, by default React Compiler will skip memoizing this component/hook. However, you may see issues if values from this API are passed to other components/hooks that are memoized.
+
+/Users/raj.v.soni/GITHUB/TransitOps---Smart-Transport-Operations-Platform/frontend/smarttransport/components/trips/dispatch-form-sheet.tsx:87:28
+  85 |   });
+  86 |
+> 87 |   const cargoWeightValue = watch('cargoWeight');
+     |                            ^^^^^ React Hook Form's `useForm()` API returns a `watch()` function which cannot be memoized safely.
+  88 |   const vehicleIdValue = watch('vehicleId');
+  89 |   const driverIdValue = watch('driverId');
+  90 |  react-hooks/incompatible-library
+  165:14  warning  'err' is defined but never used                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        @typescript-eslint/no-unused-vars
+
+/Users/raj.v.soni/GITHUB/TransitOps---Smart-Transport-Operations-Platform/frontend/smarttransport/components/vehicles/data-table.tsx
+  45:17  warning  Compilation Skipped: Use of incompatible library
+
+This API returns functions which cannot be memoized without leading to stale UI. To prevent this, by default React Compiler will skip memoizing this component/hook. However, you may see issues if values from this API are passed to other components/hooks that are memoized.
+
+/Users/raj.v.soni/GITHUB/TransitOps---Smart-Transport-Operations-Platform/frontend/smarttransport/components/vehicles/data-table.tsx:45:17
+  43 |   const [columnFilters, setColumnFilters] = useState<ColumnFiltersState>([]);
+  44 |
+> 45 |   const table = useReactTable({
+     |                 ^^^^^^^^^^^^^ TanStack Table's `useReactTable()` API returns functions that cannot be memoized safely
+  46 |     data,
+  47 |     columns,
+  48 |     getCoreRowModel: getCoreRowModel(),  react-hooks/incompatible-library
+
+/Users/raj.v.soni/GITHUB/TransitOps---Smart-Transport-Operations-Platform/frontend/smarttransport/components/vehicles/vehicle-form-sheet.tsx
+   65:45  error    Unexpected any. Specify a different type                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    @typescript-eslint/no-explicit-any
+   80:23  warning  Compilation Skipped: Use of incompatible library
+
+This API returns functions which cannot be memoized without leading to stale UI. To prevent this, by default React Compiler will skip memoizing this component/hook. However, you may see issues if values from this API are passed to other components/hooks that are memoized.
+
+/Users/raj.v.soni/GITHUB/TransitOps---Smart-Transport-Operations-Platform/frontend/smarttransport/components/vehicles/vehicle-form-sheet.tsx:80:23
+  78 |
+  79 |   // Watch status value for Select component
+> 80 |   const statusValue = watch('status');
+     |                       ^^^^^ React Hook Form's `useForm()` API returns a `watch()` function which cannot be memoized safely.
+  81 |
+  82 |   // Reset form when initialData changes or modal closes/opens
+  83 |   useEffect(() => {  react-hooks/incompatible-library
+  116:14  warning  'error' is defined but never used                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           @typescript-eslint/no-unused-vars
+  220:47  error    Unexpected any. Specify a different type                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    @typescript-eslint/no-explicit-any
+
+/Users/raj.v.soni/GITHUB/TransitOps---Smart-Transport-Operations-Platform/frontend/smarttransport/data/documents.data.ts
+  2:15  warning  'VehicleDocument' is defined but never used  @typescript-eslint/no-unused-vars
+
+/Users/raj.v.soni/GITHUB/TransitOps---Smart-Transport-Operations-Platform/frontend/smarttransport/data/drivers.data.ts
+  2:15  warning  'Driver' is defined but never used  @typescript-eslint/no-unused-vars
+
+/Users/raj.v.soni/GITHUB/TransitOps---Smart-Transport-Operations-Platform/frontend/smarttransport/data/expenses.data.ts
+  2:15  warning  'Expense' is defined but never used  @typescript-eslint/no-unused-vars
+
+/Users/raj.v.soni/GITHUB/TransitOps---Smart-Transport-Operations-Platform/frontend/smarttransport/data/fuel-logs.data.ts
+  2:15  warning  'FuelLog' is defined but never used  @typescript-eslint/no-unused-vars
+
+/Users/raj.v.soni/GITHUB/TransitOps---Smart-Transport-Operations-Platform/frontend/smarttransport/data/maintenance.data.ts
+  2:15  warning  'MaintenanceLog' is defined but never used  @typescript-eslint/no-unused-vars
+
+/Users/raj.v.soni/GITHUB/TransitOps---Smart-Transport-Operations-Platform/frontend/smarttransport/data/trips.data.ts
+  2:15  warning  'Trip' is defined but never used  @typescript-eslint/no-unused-vars
+
+/Users/raj.v.soni/GITHUB/TransitOps---Smart-Transport-Operations-Platform/frontend/smarttransport/data/users.data.ts
+  2:15  warning  'User' is defined but never used  @typescript-eslint/no-unused-vars
+
+/Users/raj.v.soni/GITHUB/TransitOps---Smart-Transport-Operations-Platform/frontend/smarttransport/data/vehicles.data.ts
+  2:15  warning  'Vehicle' is defined but never used  @typescript-eslint/no-unused-vars
+
+/Users/raj.v.soni/GITHUB/TransitOps---Smart-Transport-Operations-Platform/frontend/smarttransport/features/analytics/components/cost-breakdown-chart.tsx
+  46:36  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+/Users/raj.v.soni/GITHUB/TransitOps---Smart-Transport-Operations-Platform/frontend/smarttransport/features/analytics/components/revenue-chart.tsx
+  45:36  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+/Users/raj.v.soni/GITHUB/TransitOps---Smart-Transport-Operations-Platform/frontend/smarttransport/features/authentication/components/auth-guard.tsx
+  19:5  error  Error: Calling setState synchronously within an effect can trigger cascading renders
+
+Effects are intended to synchronize state between React and external systems such as manually updating the DOM, state management libraries, or other platform APIs. In general, the body of an effect should do one or both of the following:
+* Update external systems with the latest state from React.
+* Subscribe for updates from some external system, calling setState in a callback function when external state changes.
+
+Calling setState synchronously within an effect body causes cascading renders that can hurt performance, and is not recommended. (https://react.dev/learn/you-might-not-need-an-effect).
+
+/Users/raj.v.soni/GITHUB/TransitOps---Smart-Transport-Operations-Platform/frontend/smarttransport/features/authentication/components/auth-guard.tsx:19:5
+  17 |
+  18 |   useEffect(() => {
+> 19 |     setMounted(true);
+     |     ^^^^^^^^^^ Avoid calling setState() directly within an effect
+  20 |   }, []);
+  21 |
+  22 |   useEffect(() => {  react-hooks/set-state-in-effect
+
+/Users/raj.v.soni/GITHUB/TransitOps---Smart-Transport-Operations-Platform/frontend/smarttransport/features/authentication/components/role-guard.tsx
+  28:5  error  Error: Calling setState synchronously within an effect can trigger cascading renders
+
+Effects are intended to synchronize state between React and external systems such as manually updating the DOM, state management libraries, or other platform APIs. In general, the body of an effect should do one or both of the following:
+* Update external systems with the latest state from React.
+* Subscribe for updates from some external system, calling setState in a callback function when external state changes.
+
+Calling setState synchronously within an effect body causes cascading renders that can hurt performance, and is not recommended. (https://react.dev/learn/you-might-not-need-an-effect).
+
+/Users/raj.v.soni/GITHUB/TransitOps---Smart-Transport-Operations-Platform/frontend/smarttransport/features/authentication/components/role-guard.tsx:28:5
+  26 |
+  27 |   useEffect(() => {
+> 28 |     setMounted(true);
+     |     ^^^^^^^^^^ Avoid calling setState() directly within an effect
+  29 |   }, []);
+  30 |
+  31 |   if (!mounted) return null;  react-hooks/set-state-in-effect
+
+/Users/raj.v.soni/GITHUB/TransitOps---Smart-Transport-Operations-Platform/frontend/smarttransport/features/dashboard/components/vehicle-status-donut.tsx
+  17:11  warning  'theme' is assigned a value but never used  @typescript-eslint/no-unused-vars
+
+/Users/raj.v.soni/GITHUB/TransitOps---Smart-Transport-Operations-Platform/frontend/smarttransport/features/dashboard/hooks/use-dashboard-metrics.ts
+  29:25  error    Error: Cannot call impure function during render
+
+`Math.random` is an impure function. Calling an impure function can produce unstable results that update unpredictably when the component happens to re-render. (https://react.dev/reference/rules/components-and-hooks-must-be-pure#components-and-hooks-must-be-idempotent).
+
+/Users/raj.v.soni/GITHUB/TransitOps---Smart-Transport-Operations-Platform/frontend/smarttransport/features/dashboard/hooks/use-dashboard-metrics.ts:29:25
+  27 |     const utilizationData = Array.from({ length: 7 }).map((_, i) => ({
+  28 |       name: `Day ${i + 1}`,
+> 29 |       trips: Math.floor(Math.random() * 20) + 10,
+     |                         ^^^^^^^^^^^^^ Cannot call impure function
+  30 |     }));
+  31 |
+  32 |     // Recent Trips Table  react-hooks/purity
+  57:15  warning  'vehicle' is assigned a value but never used                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            @typescript-eslint/no-unused-vars
+
+/Users/raj.v.soni/GITHUB/TransitOps---Smart-Transport-Operations-Platform/frontend/smarttransport/features/documents/components/document-upload-dialog.tsx
+  54:46  error    Unexpected any. Specify a different type                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             @typescript-eslint/no-explicit-any
+  65:27  warning  Compilation Skipped: Use of incompatible library
+
+This API returns functions which cannot be memoized without leading to stale UI. To prevent this, by default React Compiler will skip memoizing this component/hook. However, you may see issues if values from this API are passed to other components/hooks that are memoized.
+
+/Users/raj.v.soni/GITHUB/TransitOps---Smart-Transport-Operations-Platform/frontend/smarttransport/features/documents/components/document-upload-dialog.tsx:65:27
+  63 |   });
+  64 |
+> 65 |   const entityTypeValue = watch('entityType');
+     |                           ^^^^^ React Hook Form's `useForm()` API returns a `watch()` function which cannot be memoized safely.
+  66 |   const entityIdValue = watch('entityId');
+  67 |   const docTypeValue = watch('documentType');
+  68 |  react-hooks/incompatible-library
+
+/Users/raj.v.soni/GITHUB/TransitOps---Smart-Transport-Operations-Platform/frontend/smarttransport/features/documents/services/document.service.ts
+  47:12  warning  'e' is defined but never used  @typescript-eslint/no-unused-vars
+
+/Users/raj.v.soni/GITHUB/TransitOps---Smart-Transport-Operations-Platform/frontend/smarttransport/features/drivers/components/driver-form-sheet.tsx
+  44:44  error    Unexpected any. Specify a different type                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    @typescript-eslint/no-explicit-any
+  54:25  warning  Compilation Skipped: Use of incompatible library
+
+This API returns functions which cannot be memoized without leading to stale UI. To prevent this, by default React Compiler will skip memoizing this component/hook. However, you may see issues if values from this API are passed to other components/hooks that are memoized.
+
+/Users/raj.v.soni/GITHUB/TransitOps---Smart-Transport-Operations-Platform/frontend/smarttransport/features/drivers/components/driver-form-sheet.tsx:54:25
+  52 |   });
+  53 |
+> 54 |   const categoryValue = watch('licenseCategory');
+     |                         ^^^^^ React Hook Form's `useForm()` API returns a `watch()` function which cannot be memoized safely.
+  55 |
+  56 |   useEffect(() => {
+  57 |     if (driver) {  react-hooks/incompatible-library
+  96:14  warning  'error' is defined but never used                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           @typescript-eslint/no-unused-vars
+
+/Users/raj.v.soni/GITHUB/TransitOps---Smart-Transport-Operations-Platform/frontend/smarttransport/features/expenses/components/expense-form-sheet.tsx
+  51:45  error    Unexpected any. Specify a different type                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             @typescript-eslint/no-explicit-any
+  60:26  warning  Compilation Skipped: Use of incompatible library
+
+This API returns functions which cannot be memoized without leading to stale UI. To prevent this, by default React Compiler will skip memoizing this component/hook. However, you may see issues if values from this API are passed to other components/hooks that are memoized.
+
+/Users/raj.v.soni/GITHUB/TransitOps---Smart-Transport-Operations-Platform/frontend/smarttransport/features/expenses/components/expense-form-sheet.tsx:60:26
+  58 |   });
+  59 |
+> 60 |   const vehicleIdValue = watch('vehicleId');
+     |                          ^^^^^ React Hook Form's `useForm()` API returns a `watch()` function which cannot be memoized safely.
+  61 |   const categoryValue = watch('category');
+  62 |
+  63 |   const onSubmit = async (data: ExpenseFormData) => {  react-hooks/incompatible-library
+
+/Users/raj.v.soni/GITHUB/TransitOps---Smart-Transport-Operations-Platform/frontend/smarttransport/features/expenses/services/expense.service.ts
+  25:12  warning  'e' is defined but never used  @typescript-eslint/no-unused-vars
+
+/Users/raj.v.soni/GITHUB/TransitOps---Smart-Transport-Operations-Platform/frontend/smarttransport/features/fuel/components/fuel-form-sheet.tsx
+  53:42  error    Unexpected any. Specify a different type                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     @typescript-eslint/no-explicit-any
+  60:26  warning  Compilation Skipped: Use of incompatible library
+
+This API returns functions which cannot be memoized without leading to stale UI. To prevent this, by default React Compiler will skip memoizing this component/hook. However, you may see issues if values from this API are passed to other components/hooks that are memoized.
+
+/Users/raj.v.soni/GITHUB/TransitOps---Smart-Transport-Operations-Platform/frontend/smarttransport/features/fuel/components/fuel-form-sheet.tsx:60:26
+  58 |   });
+  59 |
+> 60 |   const vehicleIdValue = watch('vehicleId');
+     |                          ^^^^^ React Hook Form's `useForm()` API returns a `watch()` function which cannot be memoized safely.
+  61 |   const tripIdValue = watch('tripId');
+  62 |
+  63 |   // Filter trips for the selected vehicle that are currently dispatched  react-hooks/incompatible-library
+
+/Users/raj.v.soni/GITHUB/TransitOps---Smart-Transport-Operations-Platform/frontend/smarttransport/features/fuel/services/fuel.service.ts
+  27:16  warning  'e' is defined but never used  @typescript-eslint/no-unused-vars
+  32:12  warning  'e' is defined but never used  @typescript-eslint/no-unused-vars
+
+/Users/raj.v.soni/GITHUB/TransitOps---Smart-Transport-Operations-Platform/frontend/smarttransport/features/maintenance/components/maintenance-form-sheet.tsx
+  51:49  error    Unexpected any. Specify a different type                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       @typescript-eslint/no-explicit-any
+  58:26  warning  Compilation Skipped: Use of incompatible library
+
+This API returns functions which cannot be memoized without leading to stale UI. To prevent this, by default React Compiler will skip memoizing this component/hook. However, you may see issues if values from this API are passed to other components/hooks that are memoized.
+
+/Users/raj.v.soni/GITHUB/TransitOps---Smart-Transport-Operations-Platform/frontend/smarttransport/features/maintenance/components/maintenance-form-sheet.tsx:58:26
+  56 |   });
+  57 |
+> 58 |   const vehicleIdValue = watch('vehicleId');
+     |                          ^^^^^ React Hook Form's `useForm()` API returns a `watch()` function which cannot be memoized safely.
+  59 |   const availableVehicles = vehicles.filter(v => v.status !== 'On Trip');
+  60 |
+  61 |   const onSubmit = async (data: MaintenanceFormData) => {  react-hooks/incompatible-library
+  82:81  error    `"` can be escaped with `&quot;`, `&ldquo;`, `&#34;`, `&rdquo;`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                react/no-unescaped-entities
+  82:89  error    `"` can be escaped with `&quot;`, `&ldquo;`, `&#34;`, `&rdquo;`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                react/no-unescaped-entities
+
+/Users/raj.v.soni/GITHUB/TransitOps---Smart-Transport-Operations-Platform/frontend/smarttransport/features/maintenance/services/maintenance.service.ts
+  31:12  warning  'e' is defined but never used  @typescript-eslint/no-unused-vars
+
+/Users/raj.v.soni/GITHUB/TransitOps---Smart-Transport-Operations-Platform/frontend/smarttransport/features/trips/components/trip-complete-dialog.tsx
+  42:50  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+/Users/raj.v.soni/GITHUB/TransitOps---Smart-Transport-Operations-Platform/frontend/smarttransport/features/trips/components/trip-dispatch-form.tsx
+   36:3    warning  'CreditCard' is defined but never used                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             @typescript-eslint/no-unused-vars
+   78:26   warning  'isValid' is assigned a value but never used                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       @typescript-eslint/no-unused-vars
+   80:42   error    Unexpected any. Specify a different type                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           @typescript-eslint/no-explicit-any
+   91:22   warning  Compilation Skipped: Use of incompatible library
+
+This API returns functions which cannot be memoized without leading to stale UI. To prevent this, by default React Compiler will skip memoizing this component/hook. However, you may see issues if values from this API are passed to other components/hooks that are memoized.
+
+/Users/raj.v.soni/GITHUB/TransitOps---Smart-Transport-Operations-Platform/frontend/smarttransport/features/trips/components/trip-dispatch-form.tsx:91:22
+  89 |   });
+  90 |
+> 91 |   const formValues = watch();
+     |                      ^^^^^ React Hook Form's `useForm()` API returns a `watch()` function which cannot be memoized safely.
+  92 |   
+  93 |   const selectedVehicle = useMemo(
+  94 |     () => vehicles.find((v) => v.id === formValues.vehicleId),  react-hooks/incompatible-library
+  398:125  error    `'` can be escaped with `&apos;`, `&lsquo;`, `&#39;`, `&rsquo;`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    react/no-unescaped-entities
+
+/Users/raj.v.soni/GITHUB/TransitOps---Smart-Transport-Operations-Platform/frontend/smarttransport/features/trips/services/trip.service.ts
+    5:22  warning  'MOCK_VEHICLES' is defined but never used  @typescript-eslint/no-unused-vars
+    5:37  warning  'MOCK_DRIVERS' is defined but never used   @typescript-eslint/no-unused-vars
+   28:12  warning  'e' is defined but never used              @typescript-eslint/no-unused-vars
+  118:90  error    Unexpected any. Specify a different type   @typescript-eslint/no-explicit-any
+
+/Users/raj.v.soni/GITHUB/TransitOps---Smart-Transport-Operations-Platform/frontend/smarttransport/features/vehicles/components/vehicle-form-sheet.tsx
+  44:45  error    Unexpected any. Specify a different type                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          @typescript-eslint/no-explicit-any
+  56:21  warning  Compilation Skipped: Use of incompatible library
+
+This API returns functions which cannot be memoized without leading to stale UI. To prevent this, by default React Compiler will skip memoizing this component/hook. However, you may see issues if values from this API are passed to other components/hooks that are memoized.
+
+/Users/raj.v.soni/GITHUB/TransitOps---Smart-Transport-Operations-Platform/frontend/smarttransport/features/vehicles/components/vehicle-form-sheet.tsx:56:21
+  54 |   });
+  55 |
+> 56 |   const typeValue = watch('type');
+     |                     ^^^^^ React Hook Form's `useForm()` API returns a `watch()` function which cannot be memoized safely.
+  57 |
+  58 |   // Reset form when opening/closing or changing vehicle
+  59 |   useEffect(() => {  react-hooks/incompatible-library
+  94:14  warning  'error' is defined but never used                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 @typescript-eslint/no-unused-vars
+
+/Users/raj.v.soni/GITHUB/TransitOps---Smart-Transport-Operations-Platform/frontend/smarttransport/generate-mock.js
+  1:12  error    A `require()` style import is forbidden          @typescript-eslint/no-require-imports
+  2:14  error    A `require()` style import is forbidden          @typescript-eslint/no-require-imports
+  3:30  error    A `require()` style import is forbidden          @typescript-eslint/no-require-imports
+  8:7   warning  'randomDate' is assigned a value but never used  @typescript-eslint/no-unused-vars
+
+/Users/raj.v.soni/GITHUB/TransitOps---Smart-Transport-Operations-Platform/frontend/smarttransport/hooks/use-media-query.ts
+  20:5  error  Error: Calling setState synchronously within an effect can trigger cascading renders
+
+Effects are intended to synchronize state between React and external systems such as manually updating the DOM, state management libraries, or other platform APIs. In general, the body of an effect should do one or both of the following:
+* Update external systems with the latest state from React.
+* Subscribe for updates from some external system, calling setState in a callback function when external state changes.
+
+Calling setState synchronously within an effect body causes cascading renders that can hurt performance, and is not recommended. (https://react.dev/learn/you-might-not-need-an-effect).
+
+/Users/raj.v.soni/GITHUB/TransitOps---Smart-Transport-Operations-Platform/frontend/smarttransport/hooks/use-media-query.ts:20:5
+  18 |   useEffect(() => {
+  19 |     const mediaQuery = window.matchMedia(query);
+> 20 |     setMatches(mediaQuery.matches);
+     |     ^^^^^^^^^^ Avoid calling setState() directly within an effect
+  21 |
+  22 |     const handler = (event: MediaQueryListEvent) => {
+  23 |       setMatches(event.matches);  react-hooks/set-state-in-effect
+
+/Users/raj.v.soni/GITHUB/TransitOps---Smart-Transport-Operations-Platform/frontend/smarttransport/hooks/use-mounted.ts
+  16:5  error  Error: Calling setState synchronously within an effect can trigger cascading renders
+
+Effects are intended to synchronize state between React and external systems such as manually updating the DOM, state management libraries, or other platform APIs. In general, the body of an effect should do one or both of the following:
+* Update external systems with the latest state from React.
+* Subscribe for updates from some external system, calling setState in a callback function when external state changes.
+
+Calling setState synchronously within an effect body causes cascading renders that can hurt performance, and is not recommended. (https://react.dev/learn/you-might-not-need-an-effect).
+
+/Users/raj.v.soni/GITHUB/TransitOps---Smart-Transport-Operations-Platform/frontend/smarttransport/hooks/use-mounted.ts:16:5
+  14 |
+  15 |   useEffect(() => {
+> 16 |     setMounted(true);
+     |     ^^^^^^^^^^ Avoid calling setState() directly within an effect
+  17 |   }, []);
+  18 |
+  19 |   return mounted;  react-hooks/set-state-in-effect
+
+/Users/raj.v.soni/GITHUB/TransitOps---Smart-Transport-Operations-Platform/frontend/smarttransport/services/api.ts
+  152:11  warning  'prevStatus' is assigned a value but never used  @typescript-eslint/no-unused-vars
+
+/Users/raj.v.soni/GITHUB/TransitOps---Smart-Transport-Operations-Platform/frontend/smarttransport/services/api/client.ts
+  8:15  warning  'ApiResponse' is defined but never used  @typescript-eslint/no-unused-vars
+
+/Users/raj.v.soni/GITHUB/TransitOps---Smart-Transport-Operations-Platform/frontend/smarttransport/store/vehicle.store.ts
+  20:61  warning  'get' is defined but never used  @typescript-eslint/no-unused-vars
+
+✖ 133 problems (53 errors, 80 warnings)
+

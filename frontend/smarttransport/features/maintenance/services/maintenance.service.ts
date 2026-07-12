@@ -9,7 +9,7 @@ import { vehicleService } from '@/features/vehicles/services/vehicle.service';
 
 import type { MaintenanceStatus } from '@/constants/enums';
 
-let maintenanceRecords: Maintenance[] = MOCK_MAINTENANCE.map(m => ({
+const maintenanceRecords: Maintenance[] = MOCK_MAINTENANCE.map(m => ({
   id: m.id,
   vehicleId: m.vehicleId,
   description: m.description,

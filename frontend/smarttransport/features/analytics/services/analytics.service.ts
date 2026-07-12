@@ -52,7 +52,7 @@ export const analyticsService = {
     // Generate some mock trend data for the last 6 months
     const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun'];
     let baseRev = 45000;
-    let baseCost = 20000;
+    const baseCost = 20000;
 
     return months.map(month => {
       // Add some random variation

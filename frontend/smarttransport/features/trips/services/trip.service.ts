@@ -9,7 +9,7 @@ import type { TripFormData, TripCompleteData } from '../schemas/trip.schemas';
 import { vehicleService } from '@/features/vehicles/services/vehicle.service';
 import { driverService } from '@/features/drivers/services/driver.service';
 
-let trips: Trip[] = MOCK_TRIPS.map(t => ({
+const trips: Trip[] = MOCK_TRIPS.map(t => ({
   ...t,
   status: t.status as TripStatus,
 }));

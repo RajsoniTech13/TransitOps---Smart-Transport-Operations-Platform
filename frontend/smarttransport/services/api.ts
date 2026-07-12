@@ -22,11 +22,11 @@ const delay = (ms = 500) => new Promise((resolve) => setTimeout(resolve, ms));
 // Stateful references so CRUD updates propagate globally in-memory during session runtime
 let vehiclesDb = [...mockVehicles];
 let driversDb = [...mockDrivers];
-let tripsDb = [...mockTrips];
-let maintenanceDb = [...mockMaintenanceLogs];
-let expensesDb = [...mockExpenses];
-let fuelLogsDb = [...mockFuelLogs];
-let documentsDb = [...mockDocuments];
+const tripsDb = [...mockTrips];
+const maintenanceDb = [...mockMaintenanceLogs];
+const expensesDb = [...mockExpenses];
+const fuelLogsDb = [...mockFuelLogs];
+const documentsDb = [...mockDocuments];
 
 export const apiService = {
   // ─── Authentication ──────────────────────────────────
@@ -140,7 +140,11 @@ export const apiService = {
     return newTrip;
   },
 
-  async updateTripStatus(id: string, status: Trip['status']): Promise<Trip> {
+  async updateTripStatus(
+    id: string, 
+    status: Trip['status'], 
+    completionData?: { endOdometer: number; fuelConsumed: number }
+  ): Promise<Trip> {
     await delay(400);
     const trip = tripsDb.find(t => t.id === id);
     if (!trip) throw new Error('Trip not found');
@@ -148,15 +152,57 @@ export const apiService = {
     const prevStatus = trip.status;
     trip.status = status;
 
+    if (status === 'Active') {
+      trip.startedAt = new Date().toISOString();
+      const vehicle = vehiclesDb.find(v => v.id === trip.vehicleId);
+      const driver = driversDb.find(d => d.id === trip.driverId);
+      if (vehicle) vehicle.status = 'On Trip';
+      if (driver) driver.status = 'Active';
+    }
+
     if (status === 'Completed' || status === 'Cancelled') {
       trip.completedAt = new Date().toISOString();
       
       // Release vehicle and driver back to Available
       const vehicle = vehiclesDb.find(v => v.id === trip.vehicleId);
-      if (vehicle) vehicle.status = 'Available';
-
       const driver = driversDb.find(d => d.id === trip.driverId);
-      if (driver) driver.status = 'Available';
+
+      if (vehicle) {
+        vehicle.status = 'Available';
+        if (status === 'Completed' && completionData) {
+          if (completionData.endOdometer <= vehicle.odometer) {
+            throw new Error(`Final odometer (${completionData.endOdometer} km) must be greater than current odometer (${vehicle.odometer} km).`);
+          }
+          // Update vehicle odometer
+          vehicle.odometer = completionData.endOdometer;
+          
+          // Log Fuel Consumption log
+          if (completionData.fuelConsumed > 0) {
+            fuelLogsDb.push({
+              id: `fuel_${Date.now()}`,
+              vehicleId: vehicle.id,
+              volume: completionData.fuelConsumed,
+              cost: completionData.fuelConsumed * 95, // mock price of 95 INR per L
+              loggedDate: new Date().toISOString(),
+              odometer: completionData.endOdometer
+            });
+            
+            // Also append an expense log linked to this trip
+            expensesDb.push({
+              id: `exp_${Date.now()}`,
+              tripId: trip.id,
+              category: 'Fuel',
+              cost: completionData.fuelConsumed * 95,
+              loggedDate: new Date().toISOString(),
+              description: `Fuel consumption logged on trip completion (${completionData.fuelConsumed}L)`
+            });
+          }
+        }
+      }
+
+      if (driver) {
+        driver.status = 'Available';
+      }
     }
 
     return trip;
@@ -176,13 +222,41 @@ export const apiService = {
     };
     maintenanceDb.push(newLog);
 
-    // If logged vehicle needs repair, update status
+    // If logged vehicle needs repair, update status to In Shop
     const vehicle = vehiclesDb.find(v => v.id === payload.vehicleId);
     if (vehicle && (payload.status === 'In Progress' || payload.status === 'Scheduled')) {
-      vehicle.status = 'In Shop';
+      if (vehicle.status !== 'Retired') {
+        vehicle.status = 'In Shop';
+      }
     }
 
     return newLog;
+  },
+
+  async updateMaintenanceLog(id: string, payload: Partial<MaintenanceLog>): Promise<MaintenanceLog> {
+    await delay(400);
+    const idx = maintenanceDb.findIndex(m => m.id === id);
+    if (idx === -1) throw new Error('Maintenance record not found');
+    
+    const oldLog = maintenanceDb[idx];
+    const updatedLog = { ...oldLog, ...payload };
+    maintenanceDb[idx] = updatedLog;
+
+    // Business rule: if log is completed, restore vehicle status
+    const vehicle = vehiclesDb.find(v => v.id === updatedLog.vehicleId);
+    if (vehicle && vehicle.status !== 'Retired') {
+      if (updatedLog.status === 'Completed') {
+        // Only set to Available if there are no other active maintenance logs for this vehicle
+        const otherActiveLogs = maintenanceDb.some(m => m.vehicleId === vehicle.id && m.id !== id && m.status !== 'Completed');
+        if (!otherActiveLogs) {
+          vehicle.status = 'Available';
+        }
+      } else if (updatedLog.status === 'In Progress' || updatedLog.status === 'Scheduled') {
+        vehicle.status = 'In Shop';
+      }
+    }
+
+    return updatedLog;
   },
 
   // ─── Fuel Logs ────────────────────────────────────────

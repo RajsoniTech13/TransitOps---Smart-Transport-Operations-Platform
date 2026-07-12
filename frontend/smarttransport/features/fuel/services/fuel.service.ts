@@ -8,7 +8,7 @@ import type { FuelFormData } from '../schemas/fuel.schemas';
 import { vehicleService } from '@/features/vehicles/services/vehicle.service';
 import { tripService } from '@/features/trips/services/trip.service';
 
-let fuelLogs = [...MOCK_FUEL_LOGS];
+const fuelLogs = [...MOCK_FUEL_LOGS];
 
 export type FuelLogWithRelations = FuelLog & {
   vehicle?: Vehicle;

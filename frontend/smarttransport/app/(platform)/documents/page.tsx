@@ -1,186 +1,108 @@
 'use client';
 
-import {  useEffect, useState } from 'react';
-import { useDocumentStore } from '@/store/document.store';
-import { PageHeader, DataTable, EmptyState, ConfirmDialog } from '@/components/shared';
+import { useEffect, useState, useMemo } from 'react';
+import { apiService } from '@/services/api';
+import { useAuthStore } from '@/store/authStore';
+import type { Document as DocType, Vehicle } from '@/types';
+import { getDocumentColumns } from '@/components/documents/columns';
+import { UploadDialog } from '@/components/documents/upload-dialog';
+import { DataTable } from '@/components/vehicles/data-table'; // Reuse DataTable
 import { Button } from '@/components/ui/button';
-import { ShieldAlert, Plus, Download, Trash, AlertTriangle, FileText } from 'lucide-react';
-import { type ColumnDef } from '@tanstack/react-table';
-import type { DocumentWithEntity } from '@/features/documents/services/document.service';
-import { DocumentUploadDialog } from '@/features/documents/components/document-upload-dialog';
-import { usePermissions } from '@/features/authentication/hooks/use-permissions';
-import { isBefore, addDays } from 'date-fns';
-import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip';
-import { Badge } from '@/components/ui/badge';
+import { Plus, Loader2 } from 'lucide-react';
+import { toast } from 'sonner';
 
 export default function DocumentsPage() {
-  const { documents, fetchDocuments, deleteDocument } = useDocumentStore();
-  const { can } = usePermissions();
-  
+  const { user } = useAuthStore();
+  const [documents, setDocuments] = useState<DocType[]>([]);
+  const [vehicles, setVehicles] = useState<Vehicle[]>([]);
+  const [isLoading, setIsLoading] = useState(true);
+
+  // Dialog state
   const [isUploadOpen, setIsUploadOpen] = useState(false);
 
+  const loadData = async () => {
+    setIsLoading(true);
+    try {
+      const [docsData, vehiclesData] = await Promise.all([
+        apiService.getDocuments(),
+        apiService.getVehicles(),
+      ]);
+      setDocuments(docsData);
+      setVehicles(vehiclesData);
+    } catch (err) {
+      toast.error('Failed to load compliance records', {
+        description: (err as Error).message,
+      });
+    } finally {
+      setIsLoading(false);
+    }
+  };
+
   useEffect(() => {
-    fetchDocuments();
-  }, [fetchDocuments]);
+    loadData();
+  }, []);
 
-  const columns: ColumnDef<DocumentWithEntity>[] = [
-    {
-      accessorKey: 'title',
-      header: 'Document',
-      cell: ({ row }) => (
-        <div className="flex items-center gap-2 font-medium">
-          <FileText className="size-4 text-muted-foreground" />
-          {row.getValue('title')}
-        </div>
-      ),
-    },
-    {
-      accessorKey: 'documentType',
-      header: 'Type',
-      cell: ({ row }) => <Badge variant="outline">{row.getValue('documentType')}</Badge>,
-      filterFn: (row, id, value) => value.includes(row.getValue(id)),
-    },
-    {
-      id: 'entity',
-      header: 'Related To',
-      cell: ({ row }) => {
-        const doc = row.original;
-        if (doc.entityType === 'Vehicle') {
-          return (
-            <div className="flex flex-col">
-              <span className="text-xs text-muted-foreground">Vehicle</span>
-              <span>{doc.vehicle?.registrationNumber || `ID: \${doc.entityId}`}</span>
-            </div>
-          );
-        } else {
-          return (
-            <div className="flex flex-col">
-              <span className="text-xs text-muted-foreground">Driver</span>
-              <span>{doc.driver?.name || `ID: \${doc.entityId}`}</span>
-            </div>
-          );
-        }
-      },
-    },
-    {
-      accessorKey: 'expiryDate',
-      header: 'Expiry Date',
-      cell: ({ row }) => {
-        const expiryDateStr = row.getValue('expiryDate') as string | null;
-        if (!expiryDateStr) return <span className="text-muted-foreground">—</span>;
-        
-        const expiryDate = new Date(expiryDateStr);
-        const isExpiringSoon = isBefore(expiryDate, addDays(new Date(), 30));
-        const isExpired = isBefore(expiryDate, new Date());
-        
-        return (
-          <div className="flex items-center gap-2">
-            <span className={isExpired ? 'text-destructive font-medium' : ''}>
-              {expiryDate.toLocaleDateString()}
-            </span>
-            {(isExpiringSoon || isExpired) && (
-              <Tooltip>
-                <TooltipTrigger>
-                  <AlertTriangle className={`size-4 \${isExpired ? 'text-destructive' : 'text-warning'}`} />
-                </TooltipTrigger>
-                <TooltipContent>
-                  <p>{isExpired ? 'Document has expired!' : 'Document expiring within 30 days!'}</p>
-                </TooltipContent>
-              </Tooltip>
-            )}
-          </div>
-        );
-      },
-    },
-    {
-      accessorKey: 'uploadedAt',
-      header: 'Uploaded',
-      cell: ({ row }) => <div className="text-muted-foreground">{new Date(row.getValue('uploadedAt')).toLocaleDateString()}</div>,
-    },
-    {
-      id: 'actions',
-      cell: ({ row }) => {
-        const doc = row.original;
-        return (
-          <div className="flex items-center justify-end gap-2">
-            <a href={doc.fileUrl} target="_blank" rel="noopener noreferrer">
-              <Button variant="ghost" size="icon" title="Download">
-                <Download className="size-4" />
-              </Button>
-            </a>
-            {can('delete', 'documents') && (
-              <ConfirmDialog
-                trigger={
-                  <Button 
-                    variant="ghost" 
-                    size="icon" 
-                    className="text-destructive hover:text-destructive hover:bg-destructive/10"
-                    title="Delete"
-                  >
-                    <Trash className="size-4" />
-                  </Button>
-                }
-                title="Delete Document"
-                description={`Are you sure you want to delete "\${doc.title}"? This action cannot be undone.`}
-                confirmLabel="Delete"
-                destructive
-                onConfirm={() => deleteDocument(doc.id)}
-              />
-            )}
-          </div>
-        );
-      },
-    },
-  ];
+  const handleRegisterDocument = async (
+    data: Omit<DocType, 'id' | 'status' | 'entityType'> & { status: DocType['status'] }
+  ) => {
+    try {
+      await apiService.createDocument({
+        ...data,
+        entityType: 'Vehicle', // Default to vehicle documents as specified in requirements
+      });
+      toast.success('Document Registered', {
+        description: `Compliance document "${data.title}" successfully added.`,
+      });
+      loadData();
+    } catch (err) {
+      toast.error('Registration Failed', {
+        description: (err as Error).message,
+      });
+      throw err;
+    }
+  };
 
-  if (!can('view', 'documents')) {
-    return (
-      <EmptyState
-        title="Access Denied"
-        description="You do not have permission to view documents."
-        icon={ShieldAlert}
-      />
-    );
-  }
+  const columns = useMemo(() => getDocumentColumns(vehicles), [vehicles]);
+
+  const isDriver = user?.role === 'Driver';
 
   return (
-    <div className="space-y-6 pb-8">
-      <PageHeader
-        title="Compliance & Documents"
-        description="Manage vehicle registrations, permits, and driver licenses."
-        actions={
-          can('create', 'documents') ? (
-            <Button onClick={() => setIsUploadOpen(true)}>
-              <Plus className="mr-2 size-4" /> Upload Document
-            </Button>
-          ) : undefined
-        }
-      />
+    <div className="space-y-6">
+      <div className="flex items-center justify-between border-b border-border pb-5">
+        <div>
+          <h1 className="text-2xl font-bold tracking-tight text-foreground">Compliance Documents</h1>
+          <p className="text-sm text-muted-foreground font-normal">
+            Track vehicle insurance, pollution certificates, national road permits, and carrier licenses.
+          </p>
+        </div>
+        {!isDriver && (
+          <Button onClick={() => setIsUploadOpen(true)} size="sm">
+            <Plus className="mr-2 h-4 w-4" />
+            Upload Document
+          </Button>
+        )}
+      </div>
 
-      <DataTable
-        columns={columns}
-        data={documents}
-        searchKey="title"
-        filters={[
-          {
-            column: 'documentType',
-            title: 'Type',
-            options: [
-              { label: 'Registration', value: 'Registration' },
-              { label: 'Insurance', value: 'Insurance' },
-              { label: 'License', value: 'License' },
-              { label: 'Medical', value: 'Medical' },
-              { label: 'Permit', value: 'Permit' },
-            ],
-          },
-        ]}
-      />
+      {isLoading ? (
+        <div className="flex h-48 items-center justify-center">
+          <Loader2 className="h-8 w-8 animate-spin text-primary" />
+        </div>
+      ) : (
+        <DataTable
+          columns={columns}
+          data={documents}
+          searchPlaceholder="Search compliance documents by title..."
+          searchKey="title"
+        />
+      )}
 
-      <DocumentUploadDialog 
+      {/* Upload document dialog */}
+      <UploadDialog
         isOpen={isUploadOpen}
         onOpenChange={setIsUploadOpen}
+        onSubmit={handleRegisterDocument}
+        vehicles={vehicles}
       />
-
     </div>
   );
 }

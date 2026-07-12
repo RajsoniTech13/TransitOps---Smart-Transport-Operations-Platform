@@ -46,7 +46,7 @@ import { Badge } from '@/components/ui/badge';
 import { cn } from '@/lib/utils';
 
 interface StatusBadgeProps {
-  status: 'Available' | 'On Trip' | 'In Shop' | 'Retired' | 'Active' | 'Pending' | 'Completed' | 'Cancelled' | 'Suspended' | 'Scheduled' | 'In Progress';
+  status: 'Available' | 'On Trip' | 'In Shop' | 'Retired' | 'Active' | 'Pending' | 'Completed' | 'Cancelled' | 'Suspended' | 'Scheduled' | 'In Progress' | 'Off Duty' | 'Draft' | 'Dispatched';
   className?: string;
 }
 
@@ -63,11 +63,15 @@ export function StatusBadge({ status, className }: StatusBadgeProps) {
       case 'Pending':
       case 'Scheduled':
       case 'In Progress':
+      case 'Dispatched':
         return 'bg-amber-500/10 text-amber-600 dark:text-amber-400 border-amber-500/20';
       case 'Retired':
       case 'Cancelled':
       case 'Suspended':
+      case 'Off Duty':
         return 'bg-rose-500/10 text-rose-600 dark:text-rose-400 border-rose-500/20';
+      case 'Draft':
+        return 'bg-muted text-muted-foreground border-border';
       default:
         return 'bg-muted text-muted-foreground';
     }

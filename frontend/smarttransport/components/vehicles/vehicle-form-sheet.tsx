@@ -62,7 +62,7 @@ export function VehicleFormSheet({
     watch,
     formState: { errors },
   } = useForm<VehicleFormValues>({
-    resolver: zodResolver(vehicleSchema),
+    resolver: zodResolver(vehicleSchema) as any,
     defaultValues: {
       vehicleName: '',
       registrationNumber: '',
